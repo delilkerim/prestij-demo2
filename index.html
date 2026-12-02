@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestij Salihli | Eğitim Kurumları — prestijsalihli.com.tr</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            petrol: {
+              50: '#EDF7F8',
+              100: '#D4ECEF',
+              600: '#0E6873',
+              700: '#0B4F57',
+              800: '#083B41',
+              900: '#05272B',
+            },
+            gold: {
+              50: '#FFFDF5',
+              100: '#FEF7DF',
+              200: '#FCEAB3',
+              400: '#EAB308',
+              500: '#D99B26',
+              600: '#B87E16',
+            },
+            ivory: '#FFFDF7',
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -8px rgba(11, 79, 87, 0.08), 0 4px 12px -4px rgba(11, 79, 87, 0.04)',
+            'card-hover': '0 20px 40px -12px rgba(11, 79, 87, 0.14), 0 8px 16px -6px rgba(217, 155, 38, 0.12)',
+            'gold-btn': '0 10px 24px -6px rgba(217, 155, 38, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       LIGHT GEOMETRIC PATTERN & HERO ANIMATIONS
+       ===================================================================== */
+    body {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(14, 104, 115, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(234, 179, 8, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.06) 0%, transparent 45%),
+        radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* Metallic Gold Button & Gradient Text */
+    .bg-gold-gradient {
+      background: linear-gradient(135deg, #F5C84C 0%, #D99B26 60%, #C28315 100%);
+    }
+    .text-brand-gradient {
+      background: linear-gradient(120deg, #0B4F57 0%, #0E6873 45%, #D99B26 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Shine Sweep Effect on Primary CTA */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: shineSweep 3.8s infinite;
+    }
+    @keyframes shineSweep {
+      0%, 60% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    /* Whiteboard Paper Grid Texture */
+    .whiteboard-canvas {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(14, 104, 115, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 104, 115, 0.055) 1px, transparent 1px);
+      background-size: 22px 22px;
+      box-shadow: inset 0 2px 12px rgba(11, 79, 87, 0.04);
+    }
+
+    /* Living Accents after a scene finishes drawing */
+    @keyframes accentPop {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .scene-accent {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .scene-accent.accent-active {
+      opacity: 1;
+      animation: accentPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards, softPulse 2.2s ease-in-out 0.4s infinite;
+    }
+
+    /* Smooth Color Fill Bloom after Pencil Finishes Drawing */
+    .scene-fill {
+      opacity: 0;
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scene-fill.fill-active {
+      opacity: 1;
+    }
+
+    /* Eraser Wipe Overlay */
+    @keyframes wipeAcross {
+      0% { transform: translateX(-105%); opacity: 0.95; }
+      100% { transform: translateX(105%); opacity: 0.95; }
+    }
+    .eraser-sweeping {
+      animation: wipeAcross 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Modal Transitions */
+    .modal-backdrop {
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .modal-panel {
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+    }
+    .modal-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .modal-hidden .modal-panel {
+      transform: scale(0.96) translateY(12px);
+      opacity: 0;
+    }
+    .modal-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .modal-visible .modal-panel {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Subtle Scrollbar inside Modals */
+    .modal-scroll::-webkit-scrollbar { width: 6px; }
+    .modal-scroll::-webkit-scrollbar-track { background: transparent; }
+    .modal-scroll::-webkit-scrollbar-thumb { background: rgba(11, 79, 87, 0.2); border-radius: 9999px; }
+    .modal-scroll::-webkit-scrollbar-thumb:hover { background: rgba(11, 79, 87, 0.38); }
+  </style>
+</head>
+
+<body class="text-slate-800 font-sans antialiased selection:bg-gold-200 selection:text-petrol-900 lg:h-screen lg:overflow-hidden flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVBAR (~64px, Pure White Glass)                               -->
+  <!-- ===================================================================== -->
+  <header class="h-[64px] shrink-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between gap-2 z-30">
+    <!-- Left: Dual Mini Emblems + Domain -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex items-center -space-x-2">
+        <!-- Mini Petrol Teal Prestij Etüt SVG -->
+        <svg viewBox="0 0 100 100" class="w-10 h-10 rounded-full ring-2 ring-white shadow-sm" aria-label="Prestij Etüt">
+          <defs>
+            <linearGradient id="etutBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0E6873"/>
+              <stop offset="100%" stop-color="#063338"/>
+            </linearGradient>
+            <linearGradient id="goldInk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FCEAB3"/>
+              <stop offset="100%" stop-color="#D99B26"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="url(#etutBg)"/>
+          <ellipse cx="50" cy="33" rx="22" ry="12" fill="none" stroke="url(#goldInk)" stroke-width="3.4"/>
+          <text x="50" y="41" text-anchor="middle" fill="url(#goldInk)" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="24">P</text>
+          <text x="50" y="64" text-anchor="middle" fill="url(#goldInk)" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">Prestij</text>
+          <text x="50" y="83" text-anchor="middle" fill="#FCEAB3" font-family="Dancing Script, cursive" font-weight="700" font-size="18">Etüt</text>
+        </svg>
+
+        <!-- Mini Metallic Gold Prestij Kurs SVG -->
+        <svg viewBox="0 0 100 100" class="w-10 h-10 rounded-full ring-2 ring-white shadow-sm" aria-label="Prestij Kurs">
+          <defs>
+            <linearGradient id="kursBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FCEAB3"/>
+              <stop offset="50%" stop-color="#EAB308"/>
+              <stop offset="100%" stop-color="#B87E16"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="url(#kursBg)"/>
+          <ellipse cx="50" cy="33" rx="22" ry="12" fill="none" stroke="#111827" stroke-width="3.4"/>
+          <text x="50" y="41" text-anchor="middle" fill="#111827" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="24">P</text>
+          <text x="50" y="64" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">Prestij</text>
+          <text x="50" y="83" text-anchor="middle" fill="#111827" font-family="Dancing Script, cursive" font-weight="700" font-size="18">Kurs</text>
+        </svg>
+      </div>
+      <div class="leading-tight">
+        <div class="font-heading text-sm sm:text-base font-extrabold tracking-tight text-petrol-800">
+          PRESTİJ <span class="text-gold-600">SALİHLİ</span>
+        </div>
+        <div class="text-[11px] font-medium text-slate-500">prestijsalihli.com.tr</div>
+      </div>
+    </div>
+
+    <!-- Center: Clean Navigation Buttons -->
+    <nav class="hidden xl:flex items-center gap-0.5 text-[13px] font-semibold text-slate-600" aria-label="Ana Menü">
+      <button onclick="openModal('hakkimizda', 'ilkokul')" class="px-2.5 py-1.5 rounded-lg hover:bg-petrol-50 hover:text-petrol-700 transition">Hakkımızda</button>
+      <button onclick="openModal('hakkimizda', 'neden')" class="px-2.5 py-1.5 rounded-lg hover:bg-petrol-50 hover:text-petrol-700 transition">Neden Biz?</button>
+      <button onclick="openModal('basarilarimiz')" class="px-2.5 py-1.5 rounded-lg hover:bg-petrol-50 hover:text-petrol-700 transition">Başarılarımız</button>
+      <button onclick="openModal('programlar', 'ozel-ders')" class="px-2.5 py-1.5 rounded-lg hover:bg-petrol-50 hover:text-petrol-700 transition">Eğitim Programları</button>
+      <button onclick="openModal('ogretmenler')" class="px-2.5 py-1.5 rounded-lg hover:bg-petrol-50 hover:text-petrol-700 transition">Öğretmen Kadromuz</button>
+      <button onclick="openModal('videolar')" class="px-2.5 py-1.5 rounded-lg hover:bg-petrol-50 hover:text-petrol-700 transition">Ders Videoları</button>
+      <button onclick="openModal('duyurular')" class="px-2.5 py-1.5 rounded-lg hover:bg-petrol-50 hover:text-petrol-700 transition">Duyurular</button>
+      <button onclick="openModal('iletisim')" class="px-2.5 py-1.5 rounded-lg hover:bg-petrol-50 hover:text-petrol-700 transition">İletişim</button>
+    </nav>
+
+    <!-- Right: Ödev Takip + Digi-Pres Giriş -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="openModal('odevTakip')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-600 border border-gold-200 font-bold text-xs transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+        <span>Ödev Takip</span>
+      </button>
+
+      <button onclick="openModal('digipres', 'ogrenci')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-petrol-700 hover:bg-petrol-800 text-white font-bold text-xs shadow-sm transition active:scale-[0.98]">
+        <svg class="w-4 h-4 text-gold-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z"/></svg>
+        <span>Digi-Pres Giriş</span>
+      </button>
+
+      <!-- Mobile Menu Button -->
+      <button onclick="openModal('mobileMenu')" class="xl:hidden w-9 h-9 rounded-xl border border-slate-200 bg-white text-slate-700 flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN 100VH SINGLE-SCREEN WORKSPACE                                    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 min-h-0 w-full max-w-[1560px] mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-3">
+
+    <!-- =================================================================== -->
+    <!-- 2. WIDE WHITEBOARD PENCIL-DRAWING HERO SECTION (~48% height)        -->
+    <!-- =================================================================== -->
+    <section class="lg:flex-[48] min-h-0 rounded-3xl bg-white border border-slate-200/80 shadow-soft px-4 sm:px-6 py-3.5 relative overflow-hidden flex items-center">
+      <!-- Subtle Pastel Glows -->
+      <div class="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-petrol-100/45 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 right-1/3 w-64 h-64 rounded-full bg-gold-100/60 blur-3xl"></div>
+
+      <div class="relative z-10 w-full h-full grid grid-cols-1 lg:grid-cols-[4.5fr_7.5fr] gap-4 sm:gap-6 items-center">
+        <!-- LEFT COLUMN (4.5 cols): Compact Slogan, Value Subtitle & CTAs -->
+        <div class="flex flex-col justify-center">
+          <!-- Animated Status Pill -->
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-gold-50 border border-gold-200 text-petrol-800 text-[11px] font-bold mb-2 shadow-sm">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
+            </span>
+            <span>2026-2027 Kayıtları Başladı</span>
+          </div>
+
+          <!-- Bold Impactful Slogan -->
+          <h1 class="font-heading text-2xl sm:text-3xl xl:text-[34px] font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+            Geleceği Şansa Bırakma,<br />
+            <span class="text-brand-gradient">Prestij ile Zirveye</span> Ulaş!
+          </h1>
+
+          <!-- Short Value Subtitle -->
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Salihli'de ilkokuldan üniversiteye; <strong>birebir özel ders</strong>, <strong>anlık ödev takibi</strong>, <strong>sessiz kütüphane</strong> ve <strong>öğrenci koçluğu</strong> ile kesintisiz başarı.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            <button onclick="openModal('iletisim')" class="btn-shine inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-gold-gradient text-slate-950 font-heading font-extrabold text-xs sm:text-sm shadow-gold-btn hover:brightness-105 active:scale-[0.98] transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+              <span>Hemen Kayıt Başvurusu Yap</span>
+            </button>
+
+            <button onclick="openModal('odevTakip')" class="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-2xl bg-petrol-50 hover:bg-petrol-700 text-petrol-700 hover:text-white font-heading font-bold text-xs sm:text-sm border border-petrol-100 transition">
+              <span>Ödev Takip Demosu</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (7.5 cols): WIDE WHITEBOARD PENCIL-DRAWING STAGE -->
+        <div class="h-full min-h-[250px] lg:min-h-0 flex flex-col justify-between rounded-2xl whiteboard-canvas border border-slate-200/90 p-3 relative overflow-hidden">
+          <!-- Stage Top Header: Active Feature Pill + Status -->
+          <div class="flex items-center justify-between gap-2 relative z-20 mb-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-petrol-100 shadow-sm">
+              <span id="wbStepBadge" class="px-1.5 py-0.5 rounded-md bg-petrol-700 text-white text-[10px] font-extrabold">1/4</span>
+              <span id="wbSceneTitle" class="font-heading text-xs sm:text-sm font-extrabold text-petrol-900">Birebir Özel Ders</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-50 border border-gold-200 text-[11px] font-bold text-gold-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse"></span>
+              <span id="wbStatusText">Kalemle çiziliyor...</span>
+            </div>
+          </div>
+
+          <!-- Main Spacious SVG Whiteboard Canvas -->
+          <div class="flex-1 min-h-0 w-full flex items-center justify-center relative overflow-hidden">
+            <svg id="whiteboardSvg" viewBox="0 0 640 265" class="w-full h-full max-h-[245px]" aria-label="Prestij Eğitim Özellikleri Kalem Çizim Animasyonu">
+              <!-- ======================================================= -->
+              <!-- SCENE 0: BİREBİR ÖZEL DERS (Storybook-Cute Characters)  -->
+              <!-- ======================================================= -->
+              <g id="scene-0" class="wb-scene" style="display:none;">
+                <!-- Warm Pastel Color Fills (Fade in smoothly after pencil finishes) -->
+                <g class="scene-fill">
+                  <!-- Wooden Desk Top -->
+                  <rect x="74" y="206" width="492" height="12" rx="6" fill="#FDE68A"/>
+                  <!-- Mini Board Fill -->
+                  <rect x="256" y="70" width="128" height="84" rx="12" fill="#F0FDFA"/>
+                  <!-- Cute Female Teacher Fills -->
+                  <circle cx="158" cy="60" r="15" fill="#78350F"/> <!-- Fluffy Top Bun -->
+                  <path d="M 128 106 C 126 78 140 66 158 66 C 176 66 190 78 188 106 Z" fill="#78350F"/> <!-- Back Hair -->
+                  <circle cx="131" cy="106" r="6" fill="#FED7AA"/> <!-- Left Ear -->
+                  <circle cx="185" cy="106" r="6" fill="#FED7AA"/> <!-- Right Ear -->
+                  <ellipse cx="158" cy="104" rx="26" ry="24" fill="#FED7AA"/> <!-- Soft Round Head -->
+                  <path d="M 132 98 C 138 76 178 76 184 98 C 174 88 164 88 158 93 C 150 86 138 88 132 98 Z" fill="#78350F"/> <!-- Soft Bangs -->
+                  <ellipse cx="141" cy="111" rx="5.5" ry="3.2" fill="#FDA4AF" opacity="0.5"/> <!-- Rosy Cheek L -->
+                  <ellipse cx="175" cy="111" rx="5.5" ry="3.2" fill="#FDA4AF" opacity="0.5"/> <!-- Rosy Cheek R -->
+                  <path d="M 122 206 C 122 156 136 136 158 136 C 180 136 194 156 194 206 Z" fill="#0B4F55"/> <!-- Petrol Green Cardigan -->
+                  <path d="M 148 136 L 158 158 L 168 136 Z" fill="#FFFDF7"/> <!-- Inner Shirt Collar -->
+                  <circle cx="242" cy="136" r="6.5" fill="#FED7AA"/> <!-- Cute Hand -->
+                  <!-- Cute Student Fills -->
+                  <circle cx="445" cy="112" r="5.5" fill="#FED7AA"/> <!-- Ear L -->
+                  <circle cx="497" cy="112" r="5.5" fill="#FED7AA"/> <!-- Ear R -->
+                  <ellipse cx="471" cy="110" rx="25" ry="23" fill="#FED7AA"/> <!-- Soft Round Head -->
+                  <path d="M 445 104 C 446 78 468 74 484 82 C 494 86 498 96 497 104 C 488 94 476 92 466 98 C 458 92 450 96 445 104 Z" fill="#334155"/> <!-- Messy Cute Bangs -->
+                  <ellipse cx="455" cy="117" rx="5.5" ry="3.2" fill="#FDA4AF" opacity="0.5"/> <!-- Rosy Cheek L -->
+                  <ellipse cx="487" cy="117" rx="5.5" ry="3.2" fill="#FDA4AF" opacity="0.5"/> <!-- Rosy Cheek R -->
+                  <path d="M 438 206 C 438 162 450 142 471 142 C 492 142 504 162 504 206 Z" fill="#38BDF8"/> <!-- Cozy Sky-Blue Sweater -->
+                  <path d="M 458 142 Q 471 152 484 142 Z" fill="#FFFFFF"/> <!-- Sweater Collar -->
+                  <circle cx="418" cy="196" r="6" fill="#FED7AA"/> <!-- Writing Hand -->
+                  <!-- Open Notebook Fill -->
+                  <path d="M 378 206 L 402 192 L 438 192 L 418 206 Z" fill="#FFFFFF"/>
+                </g>
+
+                <!-- Ink Linework (Drawn Dynamically by Moving Pencil) -->
+                <!-- Wooden Desk -->
+                <path class="draw-el" d="M 74 206 L 566 206" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+                <path class="draw-el" d="M 108 218 L 108 250 M 532 218 L 532 250" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+
+                <!-- Mini Board & Star Formula -->
+                <rect class="draw-el" x="256" y="70" width="128" height="84" rx="12" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+                <path class="draw-el" d="M 294 154 L 284 206 M 346 154 L 356 206" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 274 134 L 274 100 L 306 134 Z" fill="none" stroke="#0B4F55" stroke-width="2.2" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 322 132 L 336 116 L 348 122 L 366 96" fill="none" stroke="#D99B26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Cute Female Teacher (Top Bun, Round Glasses, Petrol Cardigan) -->
+                <circle class="draw-el" cx="158" cy="60" r="14" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <ellipse class="draw-el" cx="158" cy="104" rx="26" ry="24" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+                <path class="draw-el" d="M 132 98 C 138 74 178 74 184 98 C 174 88 164 88 158 93 C 150 86 138 88 132 98" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Cute Round Glasses & Happy Smiling Eyes -->
+                <circle class="draw-el" cx="147" cy="103" r="7.5" fill="none" stroke="#1E293B" stroke-width="2"/>
+                <circle class="draw-el" cx="169" cy="103" r="7.5" fill="none" stroke="#1E293B" stroke-width="2"/>
+                <path class="draw-el" d="M 154.5 103 L 161.5 103" fill="none" stroke="#1E293B" stroke-width="2"/>
+                <path class="draw-el" d="M 144 103 Q 147 99 150 103 M 166 103 Q 169 99 172 103" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 153 114 Q 158 119 163 114" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                <!-- Cardigan Body & Gesturing Arm -->
+                <path class="draw-el" d="M 122 206 C 122 156 136 136 158 136 C 180 136 194 156 194 206" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 148 136 L 158 158 L 168 136" fill="none" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 188 162 Q 214 156 238 138" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 244 134 L 264 120" fill="none" stroke="#D99B26" stroke-width="2.4" stroke-linecap="round"/>
+
+                <!-- Adorable Wide-Eyed Student (Messy Bangs, Holding Pencil) -->
+                <ellipse class="draw-el" cx="471" cy="110" rx="25" ry="23" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+                <path class="draw-el" d="M 445 104 C 446 78 468 74 484 82 C 494 86 498 96 497 104 C 488 94 476 92 466 98 C 458 92 450 96 445 104" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Wide Cute Eyes & Warm Smile -->
+                <circle class="draw-el" cx="461" cy="109" r="3.2" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+                <circle class="draw-el" cx="481" cy="109" r="3.2" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+                <path class="draw-el" d="M 466 119 Q 471 124 476 119" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                <!-- Sweater Body, Arm & Open Notebook -->
+                <path class="draw-el" d="M 438 206 C 438 162 450 142 471 142 C 492 142 504 162 504 206" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 446 168 Q 430 182 418 196" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 378 206 L 402 192 L 438 192 L 418 206" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+
+                <!-- Living Accents (Eye Sparkles, Popping Lightbulb & Labels) -->
+                <g class="scene-accent">
+                  <circle cx="460" cy="108" r="1.2" fill="#FFFFFF"/>
+                  <circle cx="480" cy="108" r="1.2" fill="#FFFFFF"/>
+                  <!-- Popping Lightbulb Above Student -->
+                  <circle cx="471" cy="48" r="17" fill="#FEF7DF" stroke="#EAB308" stroke-width="2"/>
+                  <path d="M 471 38 C 466 38 463 42 463 46 C 463 49 465 51 467 53 L 467 56 L 475 56 L 475 53 C 477 51 479 49 479 46 C 479 42 476 38 471 38 Z" fill="#EAB308"/>
+                  <path d="M 471 24 L 471 28 M 452 34 L 456 37 M 490 34 L 486 37" stroke="#EAB308" stroke-width="2" stroke-linecap="round"/>
+                  <text x="158" y="238" text-anchor="middle" fill="#0B4F55" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">Öğretmen</text>
+                  <text x="471" y="238" text-anchor="middle" fill="#1E293B" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">Öğrenci</text>
+                </g>
+              </g>
+
+              <!-- ======================================================= -->
+              <!-- SCENE 1: ANLIK ÖDEV TAKİBİ (DIGI-PRES)                  -->
+              <!-- ======================================================= -->
+              <g id="scene-1" class="wb-scene" style="display:none;">
+                <!-- Warm Pastel Color Fills -->
+                <g class="scene-fill">
+                  <!-- Friendly Male Teacher -->
+                  <circle cx="80" cy="112" r="5" fill="#FED7AA"/>
+                  <circle cx="128" cy="112" r="5" fill="#FED7AA"/>
+                  <ellipse cx="104" cy="110" rx="23" ry="21" fill="#FED7AA"/>
+                  <path d="M 81 105 C 82 82 104 78 122 86 C 128 90 128 98 127 105 C 118 96 106 94 96 98 C 88 94 84 98 81 105 Z" fill="#475569"/> <!-- Neatly Styled Hair -->
+                  <ellipse cx="90" cy="116" rx="4.8" ry="2.8" fill="#FDA4AF" opacity="0.5"/>
+                  <ellipse cx="118" cy="116" rx="4.8" ry="2.8" fill="#FDA4AF" opacity="0.5"/>
+                  <path d="M 72 198 C 72 156 84 138 104 138 C 124 138 136 156 136 198 Z" fill="#0B4F55"/> <!-- Neat Blazer -->
+                  <path d="M 96 138 L 104 156 L 112 138 Z" fill="#FFFFFF"/>
+                  <!-- Laptop Fill -->
+                  <path d="M 142 198 L 198 198 L 206 154 L 150 154 Z" fill="#E0F2FE"/>
+                  <!-- Puffy Cloud Fill -->
+                  <path d="M 274 74 C 262 74 254 66 254 56 C 254 46 262 39 272 39 C 276 28 288 22 302 24 C 314 25 323 34 324 44 C 334 45 342 52 342 61 C 342 70 334 74 324 74 Z" fill="#F0FDFA"/>
+                  <!-- Paper Airplane Fill -->
+                  <path d="M 380 62 L 414 78 L 384 86 L 389 75 Z" fill="#FEF08A"/>
+                  <!-- Delighted Student -->
+                  <circle cx="512" cy="112" r="5" fill="#FED7AA"/>
+                  <circle cx="560" cy="112" r="5" fill="#FED7AA"/>
+                  <ellipse cx="536" cy="110" rx="23" ry="21" fill="#FED7AA"/>
+                  <path d="M 513 105 C 514 80 536 76 554 84 C 560 88 560 98 559 105 C 548 94 536 94 526 98 C 518 94 516 98 513 105 Z" fill="#9A3412"/> <!-- Warm Auburn Hair -->
+                  <ellipse cx="522" cy="116" rx="4.8" ry="2.8" fill="#FDA4AF" opacity="0.5"/>
+                  <ellipse cx="550" cy="116" rx="4.8" ry="2.8" fill="#FDA4AF" opacity="0.5"/>
+                  <path d="M 504 198 C 504 156 516 138 536 138 C 556 138 568 156 568 198 Z" fill="#F59E0B"/> <!-- Cozy Gold Hoodie -->
+                  <!-- Tablet Fill -->
+                  <rect x="440" y="146" width="56" height="46" rx="8" fill="#ECFDF5"/>
+                </g>
+
+                <!-- Ink Linework -->
+                <!-- Friendly Male Teacher -->
+                <ellipse class="draw-el" cx="104" cy="110" rx="23" ry="21" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+                <path class="draw-el" d="M 81 105 C 82 82 104 78 122 86 C 128 90 128 98 127 105 C 118 96 106 94 96 98 C 88 94 84 98 81 105" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <circle class="draw-el" cx="95" cy="109" r="6.5" fill="none" stroke="#1E293B" stroke-width="1.9"/>
+                <circle class="draw-el" cx="113" cy="109" r="6.5" fill="none" stroke="#1E293B" stroke-width="1.9"/>
+                <path class="draw-el" d="M 101.5 109 L 106.5 109" fill="none" stroke="#1E293B" stroke-width="1.9"/>
+                <circle class="draw-el" cx="95" cy="109" r="2.2" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+                <circle class="draw-el" cx="113" cy="109" r="2.2" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+                <path class="draw-el" d="M 99 119 Q 104 124 109 119" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 72 198 C 72 156 84 138 104 138 C 124 138 136 156 136 198" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Laptop -->
+                <path class="draw-el" d="M 142 198 L 198 198 L 206 154 L 150 154 Z" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 130 198 L 212 198" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+
+                <!-- Puffy Cloud & Dashed Send Curve -->
+                <path class="draw-el" d="M 274 74 C 262 74 254 66 254 56 C 254 46 262 39 272 39 C 276 28 288 22 302 24 C 314 25 323 34 324 44 C 334 45 342 52 342 61 C 342 70 334 74 324 74 Z" fill="none" stroke="#0B4F55" stroke-width="2.3" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 192 142 Q 218 76 250 62" fill="none" stroke="#0E6873" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+                <path class="draw-el" d="M 346 62 Q 406 76 444 134" fill="none" stroke="#0E6873" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+                <path class="draw-el" d="M 380 62 L 414 78 L 384 86 L 389 75 Z" fill="none" stroke="#D99B26" stroke-width="2.3" stroke-linejoin="round"/>
+
+                <!-- Delighted Student & Tablet -->
+                <ellipse class="draw-el" cx="536" cy="110" rx="23" ry="21" fill="none" stroke="#1E293B" stroke-width="2.4"/>
+                <path class="draw-el" d="M 513 105 C 514 80 536 76 554 84 C 560 88 560 98 559 105 C 548 94 536 94 526 98 C 518 94 516 98 513 105" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 523 109 Q 527 104 531 109 M 541 109 Q 545 104 549 109" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 530 118 Q 536 125 542 118" fill="none" stroke="#1E293B" stroke-width="2.1" stroke-linecap="round"/>
+                <path class="draw-el" d="M 504 198 C 504 156 516 138 536 138 C 556 138 568 156 568 198" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+                <rect class="draw-el" x="440" y="146" width="56" height="46" rx="8" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 456 170 L 465 179 L 482 160" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Return Green Arc -->
+                <path class="draw-el" d="M 452 204 Q 320 248 188 206" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 198 201 L 186 206 L 196 214" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Living Accents -->
+                <g class="scene-accent">
+                  <circle cx="94" cy="108" r="1" fill="#FFFFFF"/>
+                  <circle cx="112" cy="108" r="1" fill="#FFFFFF"/>
+                  <rect x="256" y="206" width="128" height="30" rx="15" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+                  <text x="320" y="225" text-anchor="middle" fill="#047857" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">Tamamlandı ✓</text>
+                  <text x="298" y="56" text-anchor="middle" fill="#0B4F55" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Digi-Pres</text>
+                  <text x="104" y="222" text-anchor="middle" fill="#0B4F55" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11">Öğretmen &amp; Rehberlik</text>
+                  <text x="536" y="222" text-anchor="middle" fill="#1E293B" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11">Öğrenci</text>
+                </g>
+              </g>
+
+              <!-- ======================================================= -->
+              <!-- SCENE 2: MODERN & SESSİZ KÜTÜPHANE                      -->
+              <!-- ======================================================= -->
+              <g id="scene-2" class="wb-scene" style="display:none;">
+                <!-- Warm Pastel Color Fills -->
+                <g class="scene-fill">
+                  <!-- Bookshelves & Colorful Books -->
+                  <rect x="46" y="42" width="108" height="164" rx="8" fill="#FFFBEB"/>
+                  <rect x="58" y="60" width="14" height="36" rx="2" fill="#F87171"/>
+                  <rect x="76" y="66" width="14" height="30" rx="2" fill="#38BDF8"/>
+                  <rect x="94" y="58" width="14" height="38" rx="2" fill="#EAB308"/>
+                  <rect x="58" y="116" width="16" height="36" rx="2" fill="#0B4F55"/>
+                  <rect x="78" y="110" width="16" height="42" rx="2" fill="#F59E0B"/>
+                  <rect x="486" y="42" width="108" height="164" rx="8" fill="#FFFBEB"/>
+                  <rect x="500" y="62" width="15" height="34" rx="2" fill="#0E6873"/>
+                  <rect x="520" y="56" width="15" height="40" rx="2" fill="#FB7185"/>
+                  <rect x="540" y="64" width="15" height="32" rx="2" fill="#EAB308"/>
+                  <!-- Wall Clock -->
+                  <circle cx="320" cy="54" r="21" fill="#FFFFFF"/>
+                  <!-- Library Desk -->
+                  <rect x="172" y="202" width="296" height="10" rx="5" fill="#FDE68A"/>
+                  <!-- Cute Girl Student (Ponytail & Hair Clip) -->
+                  <circle cx="204" cy="128" r="12" fill="#78350F"/> <!-- Ponytail -->
+                  <ellipse cx="236" cy="134" rx="21" ry="19" fill="#FED7AA"/>
+                  <path d="M 215 130 C 216 108 256 108 257 130 C 248 120 236 120 228 125 C 222 120 218 124 215 130 Z" fill="#78350F"/>
+                  <circle cx="218" cy="122" r="3.5" fill="#FB7185"/> <!-- Cute Hair Clip -->
+                  <ellipse cx="224" cy="140" rx="4.5" ry="2.6" fill="#FDA4AF" opacity="0.5"/>
+                  <ellipse cx="248" cy="140" rx="4.5" ry="2.6" fill="#FDA4AF" opacity="0.5"/>
+                  <path d="M 208 202 C 208 168 220 156 236 156 C 252 156 264 168 264 202 Z" fill="#FB7185"/> <!-- Soft Coral Sweater -->
+                  <!-- Cute Boy Student (Fluffy Curly Hair) -->
+                  <ellipse cx="404" cy="134" rx="21" ry="19" fill="#FED7AA"/>
+                  <path d="M 382 128 C 380 112 392 106 400 112 C 406 104 420 108 422 116 C 430 118 428 128 425 132 C 416 122 404 122 394 126 C 388 122 384 124 382 128 Z" fill="#334155"/> <!-- Fluffy Curly Tufts -->
+                  <ellipse cx="392" cy="140" rx="4.5" ry="2.6" fill="#FDA4AF" opacity="0.5"/>
+                  <ellipse cx="416" cy="140" rx="4.5" ry="2.6" fill="#FDA4AF" opacity="0.5"/>
+                  <path d="M 376 202 C 376 168 388 156 404 156 C 420 156 432 168 432 202 Z" fill="#0B4F55"/> <!-- Cozy Petrol Sweater -->
+                </g>
+
+                <!-- Ink Linework -->
+                <!-- Bookshelves -->
+                <rect class="draw-el" x="46" y="42" width="108" height="164" rx="8" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 46 96 L 154 96 M 46 152 L 154 152" fill="none" stroke="#1E293B" stroke-width="2.1"/>
+                <rect class="draw-el" x="486" y="42" width="108" height="164" rx="8" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 486 96 L 594 96 M 486 152 L 594 152" fill="none" stroke="#1E293B" stroke-width="2.1"/>
+
+                <!-- Wall Clock -->
+                <circle class="draw-el" cx="320" cy="54" r="21" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+                <path class="draw-el" d="M 320 54 L 320 42 M 320 54 L 329 58" fill="none" stroke="#D99B26" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Library Desk & Lamp -->
+                <path class="draw-el" d="M 172 202 L 468 202" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+                <path class="draw-el" d="M 192 212 L 192 246 M 448 212 L 448 246" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 306 202 L 334 202 M 320 202 L 320 154 L 308 142" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+                <path class="draw-el" d="M 296 146 L 316 132 L 324 144 Z" fill="none" stroke="#D99B26" stroke-width="2.3" stroke-linejoin="round"/>
+
+                <!-- Cute Girl Student (Left) -->
+                <circle class="draw-el" cx="204" cy="128" r="11" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+                <ellipse class="draw-el" cx="236" cy="134" rx="21" ry="19" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 215 130 C 216 108 256 108 257 130" fill="none" stroke="#1E293B" stroke-width="2.1"/>
+                <circle class="draw-el" cx="229" cy="134" r="2.5" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+                <circle class="draw-el" cx="243" cy="134" r="2.5" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+                <path class="draw-el" d="M 232 142 Q 236 146 240 142" fill="none" stroke="#1E293B" stroke-width="1.9" stroke-linecap="round"/>
+                <path class="draw-el" d="M 208 202 C 208 168 220 156 236 156 C 252 156 264 168 264 202" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 244 202 L 260 188 L 284 188 L 274 202" fill="none" stroke="#1E293B" stroke-width="2.1" stroke-linejoin="round"/>
+
+                <!-- Cute Boy Student (Right) -->
+                <ellipse class="draw-el" cx="404" cy="134" rx="21" ry="19" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 382 128 C 380 112 392 106 400 112 C 406 104 420 108 422 116 C 430 118 428 128 425 132" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <circle class="draw-el" cx="397" cy="134" r="2.5" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+                <circle class="draw-el" cx="411" cy="134" r="2.5" fill="#1E293B" stroke="#1E293B" stroke-width="1"/>
+                <path class="draw-el" d="M 400 142 Q 404 146 408 142" fill="none" stroke="#1E293B" stroke-width="1.9" stroke-linecap="round"/>
+                <path class="draw-el" d="M 376 202 C 376 168 388 156 404 156 C 420 156 432 168 432 202" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 356 202 L 368 188 L 392 188 L 382 202" fill="none" stroke="#1E293B" stroke-width="2.1" stroke-linejoin="round"/>
+
+                <!-- Living Accents -->
+                <g class="scene-accent">
+                  <circle cx="228" cy="133" r="0.9" fill="#FFFFFF"/>
+                  <circle cx="242" cy="133" r="0.9" fill="#FFFFFF"/>
+                  <circle cx="396" cy="133" r="0.9" fill="#FFFFFF"/>
+                  <circle cx="410" cy="133" r="0.9" fill="#FFFFFF"/>
+                  <polygon points="300,148 278,194 338,194 318,146" fill="#FEF7DF" opacity="0.7"/>
+                  <rect x="242" y="218" width="156" height="26" rx="13" fill="#EDF7F8" stroke="#0E6873" stroke-width="1.5"/>
+                  <text x="320" y="235" text-anchor="middle" fill="#0B4F55" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Sessiz Çalışma Alanı</text>
+                </g>
+              </g>
+
+              <!-- ======================================================= -->
+              <!-- SCENE 3: ÖĞRENCİ KOÇLUĞU & DENEME KULÜBÜ                -->
+              <!-- ======================================================= -->
+              <g id="scene-3" class="wb-scene" style="display:none;">
+                <!-- Warm Pastel Color Fills -->
+                <g class="scene-fill">
+                  <!-- Rising Golden Bar Chart Fills -->
+                  <rect x="64" y="168" width="22" height="40" rx="5" fill="#CBD5E1"/>
+                  <rect x="94" y="142" width="22" height="66" rx="5" fill="#38BDF8"/>
+                  <rect x="124" y="114" width="22" height="94" rx="5" fill="#0B4F55"/>
+                  <rect x="154" y="84" width="22" height="124" rx="5" fill="#EAB308"/>
+                  <!-- Cheerful Coach Fills -->
+                  <ellipse cx="268" cy="108" rx="22" ry="20" fill="#FED7AA"/>
+                  <path d="M 246 102 C 248 78 288 78 290 102 C 280 92 268 92 260 96 C 252 92 248 96 246 102 Z" fill="#78350F"/>
+                  <ellipse cx="255" cy="114" rx="4.8" ry="2.8" fill="#FDA4AF" opacity="0.5"/>
+                  <ellipse cx="281" cy="114" rx="4.8" ry="2.8" fill="#FDA4AF" opacity="0.5"/>
+                  <path d="M 238 208 C 238 160 250 138 268 138 C 286 138 298 160 298 208 Z" fill="#0B4F55"/>
+                  <!-- Clipboard Fill -->
+                  <rect x="294" y="138" width="44" height="56" rx="6" fill="#FEF7DF"/>
+                  <!-- Overjoyed Cute Student with Graduation Cap -->
+                  <ellipse cx="426" cy="114" rx="23" ry="21" fill="#FED7AA"/>
+                  <ellipse cx="412" cy="120" rx="5" ry="3" fill="#FDA4AF" opacity="0.5"/>
+                  <ellipse cx="440" cy="120" rx="5" ry="3" fill="#FDA4AF" opacity="0.5"/>
+                  <path d="M 396 208 C 396 164 408 144 426 144 C 444 144 456 164 456 208 Z" fill="#EAB308"/>
+                  <!-- Graduation Cap Fill -->
+                  <path d="M 426 68 L 460 82 L 426 96 L 392 82 Z" fill="#0B4F55"/>
+                  <!-- Bullseye Target Fill -->
+                  <circle cx="534" cy="148" r="42" fill="#EDF7F8"/>
+                  <circle cx="534" cy="148" r="26" fill="#FFFFFF"/>
+                  <circle cx="534" cy="148" r="12" fill="#FEF08A"/>
+                </g>
+
+                <!-- Ink Linework -->
+                <!-- Rising Bar Chart -->
+                <path class="draw-el" d="M 52 208 L 190 208 M 52 208 L 52 80" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+                <rect class="draw-el" x="64" y="168" width="22" height="40" rx="5" fill="none" stroke="#1E293B" stroke-width="2.1"/>
+                <rect class="draw-el" x="94" y="142" width="22" height="66" rx="5" fill="none" stroke="#1E293B" stroke-width="2.1"/>
+                <rect class="draw-el" x="124" y="114" width="22" height="94" rx="5" fill="none" stroke="#1E293B" stroke-width="2.1"/>
+                <rect class="draw-el" x="154" y="84" width="22" height="124" rx="5" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+                <path class="draw-el" d="M 68 156 L 114 124 L 166 64" fill="none" stroke="#D99B26" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 156 64 L 168 62 L 166 74" fill="none" stroke="#D99B26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Cheerful Coach & Clipboard -->
+                <ellipse class="draw-el" cx="268" cy="108" rx="22" ry="20" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 246 102 C 248 78 288 78 290 102" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+                <path class="draw-el" d="M 256 107 Q 260 102 264 107 M 272 107 Q 276 102 280 107" fill="none" stroke="#1E293B" stroke-width="2.1" stroke-linecap="round"/>
+                <path class="draw-el" d="M 262 116 Q 268 122 274 116" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 238 208 C 238 160 250 138 268 138 C 286 138 298 160 298 208" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <rect class="draw-el" x="294" y="138" width="44" height="56" rx="6" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+                <path class="draw-el" d="M 304 156 L 310 162 L 322 150 M 304 174 L 328 174" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Overjoyed Cute Student with Graduation Cap -->
+                <path class="draw-el" d="M 426 68 L 460 82 L 426 96 L 392 82 Z" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 456 84 L 456 104" fill="none" stroke="#D99B26" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse class="draw-el" cx="426" cy="114" rx="23" ry="21" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+                <path class="draw-el" d="M 413 112 Q 417 107 421 112 M 431 112 Q 435 107 439 112" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 419 121 Q 426 129 433 121" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 396 208 C 396 164 408 144 426 144 C 444 144 456 164 456 208" fill="none" stroke="#1E293B" stroke-width="2.3"/>
+
+                <!-- Bullseye Target & Arrow -->
+                <circle class="draw-el" cx="534" cy="148" r="42" fill="none" stroke="#0B4F55" stroke-width="2.4"/>
+                <circle class="draw-el" cx="534" cy="148" r="26" fill="none" stroke="#0E6873" stroke-width="2.2"/>
+                <circle class="draw-el" cx="534" cy="148" r="12" fill="none" stroke="#D99B26" stroke-width="2.4"/>
+                <path class="draw-el" d="M 592 98 L 538 144" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+                <path class="draw-el" d="M 548 144 L 536 146 L 539 134" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Living Accents -->
+                <g class="scene-accent">
+                  <circle cx="534" cy="148" r="6" fill="#EAB308"/>
+                  <text x="378" y="66" fill="#EAB308" font-size="16">✦</text>
+                  <text x="470" y="68" fill="#FB7185" font-size="14">✦</text>
+                  <text x="120" y="234" text-anchor="middle" fill="#0B4F55" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Net Artışı</text>
+                  <text x="282" y="234" text-anchor="middle" fill="#1E293B" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Öğrenci Koçluğu</text>
+                  <text x="426" y="234" text-anchor="middle" fill="#B87E16" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Hedef Zirve!</text>
+                </g>
+              </g>
+
+              <!-- ======================================================= -->
+              <!-- SCENE 1: ANLIK ÖDEV TAKİBİ (DIGI-PRES)                  -->
+              <!-- ======================================================= -->
+              <g id="scene-1" class="wb-scene" style="display:none;">
+                <!-- LAYER 1: Editorial Color Fills -->
+                <g class="scene-fills">
+                  <!-- Teacher Fill -->
+                  <path d="M 78 106 C 78 86 96 78 112 86 C 122 92 124 104 120 112 Z" fill="#1E293B"/>
+                  <path d="M 84 102 C 84 120 92 128 101 128 C 110 128 117 118 117 104 C 117 96 108 92 100 92 C 90 92 84 96 84 102 Z" fill="#FCD5B5"/>
+                  <path d="M 64 196 C 66 156 76 138 101 138 C 126 138 134 156 136 196 Z" fill="#0B4F57"/>
+                  <!-- Laptop Screen -->
+                  <polygon points="146,152 204,152 196,194 138,194" fill="#E0F2FE"/>
+                  <!-- Cloud -->
+                  <path d="M 276 74 C 264 74 256 66 256 56 C 256 46 264 39 274 39 C 278 28 290 22 304 24 C 316 25 325 34 326 44 C 336 45 344 52 344 61 C 344 70 336 74 326 74 Z" fill="#EDF7F8"/>
+                  <!-- Student Fill -->
+                  <path d="M 522 106 C 520 86 538 78 554 88 C 566 96 568 114 562 128 C 556 124 554 110 550 104 C 542 96 530 98 522 106 Z" fill="#475569"/>
+                  <path d="M 522 104 C 522 120 530 128 539 128 C 548 128 555 118 555 104 C 555 96 546 92 538 92 C 528 92 522 96 522 104 Z" fill="#FCD5B5"/>
+                  <path d="M 502 196 C 504 156 514 138 539 138 C 564 138 574 156 576 196 Z" fill="#FDE68A"/>
+                  <!-- Tablet Screen -->
+                  <rect x="442" y="148" width="54" height="44" rx="6" fill="#FFFDF5"/>
+                </g>
+
+                <!-- LAYER 2: Crisp Ink Line-Art -->
+                <!-- Left: Teacher with Laptop -->
+                <path class="draw-el" d="M 80 104 C 80 84 96 76 112 86 C 122 92 122 106 117 114" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 84 104 C 84 120 92 128 101 128 C 110 128 117 118 117 106" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 96 108 L 98 108 M 108 108 L 110 108 M 100 118 Q 105 122 110 118" fill="none" stroke="#0B3B42" stroke-width="2.1" stroke-linecap="round"/>
+                <path class="draw-el" d="M 64 196 C 66 156 76 138 101 138 C 126 138 134 156 136 196" fill="none" stroke="#0B3B42" stroke-width="2.7" stroke-linecap="round"/>
+                <!-- Laptop -->
+                <path class="draw-el" d="M 138 196 L 196 196 L 204 152 L 146 152 Z" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 124 196 L 210 196" fill="none" stroke="#0B3B42" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Top Center: Digital Cloud & Assignment Send Flow -->
+                <path class="draw-el" d="M 276 74 C 264 74 256 66 256 56 C 256 46 264 39 274 39 C 278 28 290 22 304 24 C 316 25 325 34 326 44 C 336 45 344 52 344 61 C 344 70 336 74 326 74 Z" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 192 140 Q 220 74 252 62" fill="none" stroke="#0E6873" stroke-width="2.3" stroke-linecap="round"/>
+                <path class="draw-el" d="M 348 62 Q 408 74 446 136" fill="none" stroke="#0E6873" stroke-width="2.3" stroke-linecap="round"/>
+                <!-- Paper Plane -->
+                <path class="draw-el" d="M 384 64 L 414 78 L 388 86 L 392 76 Z" fill="none" stroke="#C6922C" stroke-width="2.4" stroke-linejoin="round"/>
+
+                <!-- Right: Smiling Student with Tablet & Stylus -->
+                <path class="draw-el" d="M 522 106 C 520 84 538 76 554 86 C 566 94 568 114 562 126" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 522 106 C 522 120 530 128 539 128 C 548 128 555 118 555 106" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 530 108 L 532 108 M 541 108 L 543 108 M 532 118 Q 537 122 542 118" fill="none" stroke="#0B3B42" stroke-width="2.1" stroke-linecap="round"/>
+                <path class="draw-el" d="M 502 196 C 504 156 514 138 539 138 C 564 138 574 156 576 196" fill="none" stroke="#0B3B42" stroke-width="2.7" stroke-linecap="round"/>
+                <!-- Tablet & Checklist -->
+                <rect class="draw-el" x="442" y="148" width="54" height="44" rx="6" fill="none" stroke="#0B3B42" stroke-width="2.5"/>
+                <path class="draw-el" d="M 452 162 L 484 162 M 452 172 L 476 172 M 452 182 L 480 182" fill="none" stroke="#C6922C" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Return Arc (Student -> Teacher/Guidance) -->
+                <path class="draw-el" d="M 452 204 Q 320 250 186 206" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+                <path class="draw-el" d="M 196 201 L 184 206 L 194 214" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- LAYER 3: Living Accents -->
+                <g class="scene-accent">
+                  <rect x="256" y="206" width="128" height="30" rx="15" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+                  <text x="320" y="225" text-anchor="middle" fill="#047857" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">Tamamlandı ✓</text>
+                  <text x="300" y="56" text-anchor="middle" fill="#0B3B42" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Digi-Pres</text>
+                  <text x="101" y="220" text-anchor="middle" fill="#0B3B42" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11">Öğretmen &amp; Rehberlik</text>
+                  <text x="539" y="220" text-anchor="middle" fill="#0B3B42" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11">Öğrenci</text>
+                </g>
+              </g>
+
+              <!-- ======================================================= -->
+              <!-- SCENE 2: MODERN & SESSİZ KÜTÜPHANE                      -->
+              <!-- ======================================================= -->
+              <g id="scene-2" class="wb-scene" style="display:none;">
+                <!-- LAYER 1: Editorial Color Fills -->
+                <g class="scene-fills">
+                  <!-- Bookshelves -->
+                  <rect x="46" y="42" width="106" height="164" rx="6" fill="#F8FAFC"/>
+                  <rect x="488" y="42" width="106" height="164" rx="6" fill="#F8FAFC"/>
+                  <!-- Library Table -->
+                  <rect x="172" y="204" width="296" height="10" rx="4" fill="#E2E8F0"/>
+                  <!-- Student 1 (Left, Ponytail + Teal Top) -->
+                  <circle cx="212" cy="126" r="8" fill="#1E293B"/>
+                  <path d="M 218 134 C 218 114 234 108 248 116 C 254 120 256 128 254 134 Z" fill="#1E293B"/>
+                  <path d="M 222 132 C 222 146 229 154 238 154 C 246 154 252 146 252 134 Z" fill="#FCD5B5"/>
+                  <path d="M 204 204 C 206 170 218 158 238 158 C 258 158 268 172 270 204 Z" fill="#0E6873"/>
+                  <!-- Student 2 (Right, Short Hair + Gold Top) -->
+                  <path d="M 386 134 C 386 114 402 108 418 116 C 424 122 426 130 422 136 Z" fill="#334155"/>
+                  <path d="M 390 132 C 390 146 396 154 404 154 C 413 154 420 146 420 134 Z" fill="#FCD5B5"/>
+                  <path d="M 372 204 C 374 172 384 158 404 158 C 424 158 434 170 436 204 Z" fill="#FDE68A"/>
+                </g>
+
+                <!-- LAYER 2: Crisp Ink Line-Art -->
+                <!-- Left Bookshelf -->
+                <rect class="draw-el" x="46" y="42" width="106" height="164" rx="6" fill="none" stroke="#0B3B42" stroke-width="2.5"/>
+                <path class="draw-el" d="M 46 96 L 152 96 M 46 150 L 152 150" fill="none" stroke="#0B3B42" stroke-width="2.2"/>
+                <path class="draw-el" d="M 60 96 L 60 62 L 74 62 L 74 96 M 80 96 L 80 68 L 94 68 L 94 96 M 102 96 L 112 64 L 126 68 L 116 96" fill="none" stroke="#C6922C" stroke-width="2.1" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 60 150 L 60 118 L 76 118 L 76 150 M 84 150 L 84 112 L 100 112 L 100 150" fill="none" stroke="#0E6873" stroke-width="2.1" stroke-linejoin="round"/>
+
+                <!-- Right Bookshelf -->
+                <rect class="draw-el" x="488" y="42" width="106" height="164" rx="6" fill="none" stroke="#0B3B42" stroke-width="2.5"/>
+                <path class="draw-el" d="M 488 96 L 594 96 M 488 150 L 594 150" fill="none" stroke="#0B3B42" stroke-width="2.2"/>
+                <path class="draw-el" d="M 504 96 L 504 62 L 520 62 L 520 96 M 528 96 L 528 56 L 544 56 L 544 96 M 552 96 L 562 64 L 576 68 L 566 96" fill="none" stroke="#C6922C" stroke-width="2.1" stroke-linejoin="round"/>
+
+                <!-- Wall Clock -->
+                <circle class="draw-el" cx="320" cy="56" r="20" fill="none" stroke="#0B3B42" stroke-width="2.3"/>
+                <path class="draw-el" d="M 320 56 L 320 45 M 320 56 L 329 60" fill="none" stroke="#C6922C" stroke-width="2.3" stroke-linecap="round"/>
+
+                <!-- Library Study Table & Lamp -->
+                <path class="draw-el" d="M 172 204 L 468 204" fill="none" stroke="#0B3B42" stroke-width="3.2" stroke-linecap="round"/>
+                <path class="draw-el" d="M 192 204 L 192 246 M 448 204 L 448 246" fill="none" stroke="#0B3B42" stroke-width="2.8" stroke-linecap="round"/>
+                <path class="draw-el" d="M 306 204 L 334 204 M 320 204 L 320 156 L 306 144" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 294 148 L 316 134 L 324 146 Z" fill="none" stroke="#C6922C" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Student 1 (Left, Ponytail & Leaning Over Book) -->
+                <path class="draw-el" d="M 218 132 C 206 132 206 118 218 120 C 224 110 244 108 254 122 C 256 128 254 136 252 140" fill="none" stroke="#0B3B42" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 222 134 C 222 146 229 154 238 154 C 246 154 252 146 252 136" fill="none" stroke="#0B3B42" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 204 204 C 206 170 218 158 238 158 C 258 158 268 172 270 204" fill="none" stroke="#0B3B42" stroke-width="2.6" stroke-linecap="round"/>
+                <path class="draw-el" d="M 244 204 L 260 190 L 284 190 L 274 204" fill="none" stroke="#C6922C" stroke-width="2.2" stroke-linejoin="round"/>
+
+                <!-- Student 2 (Right, Focused on Practice Test) -->
+                <path class="draw-el" d="M 388 134 C 386 114 402 108 418 116 C 424 122 424 132 420 138" fill="none" stroke="#0B3B42" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 390 134 C 390 146 396 154 404 154 C 413 154 420 146 420 136" fill="none" stroke="#0B3B42" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw-el" d="M 372 204 C 374 172 384 158 404 158 C 424 158 434 170 436 204" fill="none" stroke="#0B3B42" stroke-width="2.6" stroke-linecap="round"/>
+                <path class="draw-el" d="M 356 204 L 368 190 L 392 190 L 382 204" fill="none" stroke="#0E6873" stroke-width="2.2" stroke-linejoin="round"/>
+
+                <!-- LAYER 3: Living Accents -->
+                <g class="scene-accent">
+                  <polygon points="300,150 278,194 336,194 318,148" fill="#FEF7DF" opacity="0.65"/>
+                  <rect x="242" y="218" width="156" height="26" rx="13" fill="#EDF7F8" stroke="#0E6873" stroke-width="1.5"/>
+                  <text x="320" y="235" text-anchor="middle" fill="#0B3B42" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Sessiz Çalışma Alanı</text>
+                </g>
+              </g>
+
+              <!-- ======================================================= -->
+              <!-- SCENE 3: ÖĞRENCİ KOÇLUĞU & DENEME KULÜBÜ                -->
+              <!-- ======================================================= -->
+              <g id="scene-3" class="wb-scene" style="display:none;">
+                <!-- LAYER 1: Editorial Color Fills -->
+                <g class="scene-fills">
+                  <!-- Coach Fill (Left) -->
+                  <path d="M 74 102 C 74 82 92 74 108 82 C 116 88 118 98 114 106 Z" fill="#1E293B"/>
+                  <path d="M 78 100 C 78 116 86 124 95 124 C 104 124 111 114 111 102 Z" fill="#FCD5B5"/>
+                  <path d="M 60 208 C 62 162 72 136 95 136 C 118 136 128 162 130 208 Z" fill="#0B4F57"/>
+                  <!-- Clipboard -->
+                  <rect x="128" y="140" width="44" height="54" rx="5" fill="#FFFDF5"/>
+                  <!-- Rising Chart Bars -->
+                  <rect x="218" y="170" width="22" height="38" rx="4" fill="#CBD5E1"/>
+                  <rect x="250" y="144" width="22" height="64" rx="4" fill="#0E6873"/>
+                  <rect x="282" y="116" width="22" height="92" rx="4" fill="#0B4F57"/>
+                  <rect x="314" y="86" width="22" height="122" rx="4" fill="#EAB308"/>
+                  <!-- Confident Student Fill (Right) -->
+                  <path d="M 382 104 C 382 84 400 76 416 84 C 424 90 426 102 422 110 Z" fill="#334155"/>
+                  <path d="M 386 102 C 386 118 394 126 403 126 C 412 126 419 116 419 104 Z" fill="#FCD5B5"/>
+                  <path d="M 368 208 C 370 162 380 138 403 138 C 426 138 436 162 438 208 Z" fill="#FDE68A"/>
+                </g>
+
+                <!-- LAYER 2: Crisp Ink Line-Art -->
+                <!-- Left: Supportive Academic Coach with Clipboard -->
+                <path class="draw-el" d="M 76 102 C 74 82 92 74 108 82 C 116 88 118 100 112 108" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 78 102 C 78 116 86 124 95 124 C 104 124 111 114 111 104" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 90 106 L 92 106 M 102 106 L 104 106 M 94 115 Q 99 119 104 115" fill="none" stroke="#0B3B42" stroke-width="2.1" stroke-linecap="round"/>
+                <path class="draw-el" d="M 60 208 C 62 162 72 136 95 136 C 118 136 128 162 130 208" fill="none" stroke="#0B3B42" stroke-width="2.7" stroke-linecap="round"/>
+                <!-- Clipboard in Coach's Hand -->
+                <rect class="draw-el" x="128" y="140" width="44" height="54" rx="5" fill="none" stroke="#0B3B42" stroke-width="2.3"/>
+                <path class="draw-el" d="M 136 154 L 164 154 M 136 166 L 164 166 M 136 178 L 156 178" fill="none" stroke="#C6922C" stroke-width="2.1" stroke-linecap="round"/>
+
+                <!-- Center: Rising Exam Performance Chart -->
+                <path class="draw-el" d="M 204 208 L 350 208 M 204 208 L 204 82" fill="none" stroke="#0B3B42" stroke-width="2.6" stroke-linecap="round"/>
+                <rect class="draw-el" x="218" y="170" width="22" height="38" rx="4" fill="none" stroke="#0B3B42" stroke-width="2.2"/>
+                <rect class="draw-el" x="250" y="144" width="22" height="64" rx="4" fill="none" stroke="#0B3B42" stroke-width="2.2"/>
+                <rect class="draw-el" x="282" y="116" width="22" height="92" rx="4" fill="none" stroke="#0B3B42" stroke-width="2.3"/>
+                <rect class="draw-el" x="314" y="86" width="22" height="122" rx="4" fill="none" stroke="#C6922C" stroke-width="2.5"/>
+                <path class="draw-el" d="M 222 158 L 260 130 L 292 100 L 330 66" fill="none" stroke="#C6922C" stroke-width="2.6" stroke-linecap="round"/>
+                <path class="draw-el" d="M 318 66 L 332 64 L 330 78" fill="none" stroke="#C6922C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Right-Center: Confident Smiling Student -->
+                <path class="draw-el" d="M 384 104 C 382 84 400 76 416 84 C 424 90 426 102 420 110" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 386 104 C 386 118 394 126 403 126 C 412 126 419 116 419 106" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="draw-el" d="M 396 108 L 398 108 M 408 108 L 410 108 M 398 117 Q 403 122 408 117" fill="none" stroke="#0B3B42" stroke-width="2.1" stroke-linecap="round"/>
+                <path class="draw-el" d="M 368 208 C 370 162 380 138 403 138 C 426 138 436 162 438 208" fill="none" stroke="#0B3B42" stroke-width="2.7" stroke-linecap="round"/>
+
+                <!-- Far Right: Target Bullseye + Arrow + Graduation Cap -->
+                <circle class="draw-el" cx="526" cy="154" r="46" fill="none" stroke="#0B3B42" stroke-width="2.6"/>
+                <circle class="draw-el" cx="526" cy="154" r="30" fill="none" stroke="#0E6873" stroke-width="2.2"/>
+                <circle class="draw-el" cx="526" cy="154" r="14" fill="none" stroke="#C6922C" stroke-width="2.6"/>
+                <path class="draw-el" d="M 584 104 L 530 150" fill="none" stroke="#0B3B42" stroke-width="2.8" stroke-linecap="round"/>
+                <path class="draw-el" d="M 540 150 L 528 152 L 531 140" fill="none" stroke="#0B3B42" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Graduation Cap -->
+                <path class="draw-el" d="M 526 46 L 558 58 L 526 70 L 494 58 Z" fill="none" stroke="#0B3B42" stroke-width="2.5" stroke-linejoin="round"/>
+                <path class="draw-el" d="M 508 64 L 508 78 Q 526 86 544 78 L 544 64" fill="none" stroke="#0B3B42" stroke-width="2.3"/>
+
+                <!-- LAYER 3: Living Accents -->
+                <g class="scene-accent">
+                  <circle cx="526" cy="154" r="6" fill="#EAB308"/>
+                  <text x="95" y="232" text-anchor="middle" fill="#0B3B42" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Öğrenci Koçu</text>
+                  <text x="278" y="232" text-anchor="middle" fill="#0B3B42" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Deneme Net Artışı</text>
+                  <text x="526" y="232" text-anchor="middle" fill="#B87E16" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Hedef Zirve!</text>
+                </g>
+              </g>
+
+              <!-- ======================================================= -->
+              <!-- ANIMATED SVG PENCIL CURSOR (Tip strictly at 0,0)        -->
+              <!-- ======================================================= -->
+              <g id="pencilCursor" style="opacity:0; pointer-events:none;">
+                <!-- Pencil Tip at (0,0), body angled up-right -->
+                <g transform="rotate(-38)">
+                  <!-- Graphite tip -->
+                  <polygon points="0,0 7,-3 7,3" fill="#1e293b"/>
+                  <!-- Wood cone -->
+                  <polygon points="7,-3 16,-6 16,6 7,3" fill="#FDE68A" stroke="#92400E" stroke-width="1"/>
+                  <!-- Gold/Teal Pencil Body -->
+                  <rect x="16" y="-6" width="44" height="12" rx="1" fill="#0B4F57" stroke="#05272B" stroke-width="1"/>
+                  <line x1="16" y1="0" x2="60" y2="0" stroke="#EAB308" stroke-width="2.5"/>
+                  <!-- Ferrule & Eraser -->
+                  <rect x="60" y="-6" width="7" height="12" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+                  <rect x="67" y="-5.5" width="9" height="11" rx="3" fill="#FB7185" stroke="#E11D48" stroke-width="1"/>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Smooth Eraser Wipe Overlay -->
+            <div id="eraserOverlay" class="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white to-white opacity-0 z-10"></div>
+          </div>
+
+          <!-- Stage Bottom: 4 Clickable Scene Tabs with Progress Bars -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 relative z-20 pt-1.5 border-t border-slate-200/70">
+            <button onclick="jumpToScene(0)" id="wb-tab-0" class="wb-tab text-left px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-petrol-600 transition overflow-hidden relative">
+              <div class="text-[11px] font-extrabold text-petrol-900 truncate">1. Birebir Özel Ders</div>
+              <div class="mt-1 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div id="wb-prog-0" class="h-full bg-petrol-700 w-0 transition-none"></div>
+              </div>
+            </button>
+            <button onclick="jumpToScene(1)" id="wb-tab-1" class="wb-tab text-left px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-petrol-600 transition overflow-hidden relative">
+              <div class="text-[11px] font-extrabold text-slate-700 truncate">2. Anlık Ödev Takibi</div>
+              <div class="mt-1 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div id="wb-prog-1" class="h-full bg-gold-500 w-0 transition-none"></div>
+              </div>
+            </button>
+            <button onclick="jumpToScene(2)" id="wb-tab-2" class="wb-tab text-left px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-petrol-600 transition overflow-hidden relative">
+              <div class="text-[11px] font-extrabold text-slate-700 truncate">3. Modern Kütüphane</div>
+              <div class="mt-1 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div id="wb-prog-2" class="h-full bg-petrol-600 w-0 transition-none"></div>
+              </div>
+            </button>
+            <button onclick="jumpToScene(3)" id="wb-tab-3" class="wb-tab text-left px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-petrol-600 transition overflow-hidden relative">
+              <div class="text-[11px] font-extrabold text-slate-700 truncate">4. Koçluk &amp; Deneme</div>
+              <div class="mt-1 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div id="wb-prog-3" class="h-full bg-gold-500 w-0 transition-none"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. 3 INSTITUTIONS SIDE-BY-SIDE SECTION (~44% height on desktop)     -->
+    <!-- =================================================================== -->
+    <section class="lg:flex-[44] min-h-0 grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+
+      <!-- CARD 1: SOSYAL ETKİNLİK VE GELİŞİM MERKEZİ (1-4. SINIF) -->
+      <article class="group rounded-3xl bg-white border border-slate-200/90 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+        <!-- Teal Top Accent Bar -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-petrol-700 via-petrol-600 to-teal-400 shrink-0"></div>
+
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-petrol-50 text-petrol-700 border border-petrol-100 text-[11px] font-extrabold tracking-wider">
+                  1 - 4. SINIF
+                </span>
+                <h2 class="mt-2 font-heading text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                  SOSYAL ETKİNLİK VE GELİŞİM MERKEZİ
+                </h2>
+              </div>
+              <!-- Prestij Etüt Circular SVG Logo -->
+              <svg viewBox="0 0 100 100" class="w-14 h-14 shrink-0 drop-shadow-sm" aria-label="Prestij Etüt Logosu">
+                <circle cx="50" cy="50" r="48" fill="url(#etutBg)"/>
+                <ellipse cx="50" cy="33" rx="22" ry="12" fill="none" stroke="url(#goldInk)" stroke-width="3.2"/>
+                <text x="50" y="41" text-anchor="middle" fill="url(#goldInk)" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="24">P</text>
+                <text x="50" y="64" text-anchor="middle" fill="url(#goldInk)" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">Prestij</text>
+                <text x="50" y="83" text-anchor="middle" fill="#FCEAB3" font-family="Dancing Script, cursive" font-weight="700" font-size="18">Etüt</text>
+              </svg>
+            </div>
+
+            <p class="mt-2 text-xs text-slate-500 leading-relaxed">
+              İlkokul kademesinde güvenli ortam, sağlam ders çalışma alışkanlıkları ve sosyal beceri gelişimi.
+            </p>
+
+            <!-- Highlights -->
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">✓ Ödev Desteği</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">✓ Beceri Atölyeleri</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">✓ Oyunla Öğrenme</span>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-400">İlkokul Kademesi</span>
+            <button onclick="openModal('hakkimizda', 'ilkokul')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-petrol-50 hover:bg-petrol-700 text-petrol-700 hover:text-white font-bold text-xs transition">
+              <span>İncele</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: ÖĞRENCİ ETKİNLİK MERKEZİ (5-8. SINIF) -->
+      <article class="group rounded-3xl bg-white border border-slate-200/90 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+        <!-- Vibrant Teal / Sky Blue Top Accent Bar -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-sky-500 via-petrol-600 to-petrol-700 shrink-0"></div>
+
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200/80 text-[11px] font-extrabold tracking-wider">
+                  5 - 8. SINIF
+                </span>
+                <h2 class="mt-2 font-heading text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                  ÖĞRENCİ ETKİNLİK MERKEZİ
+                </h2>
+              </div>
+              <!-- Prestij Etüt Circular SVG Logo -->
+              <svg viewBox="0 0 100 100" class="w-14 h-14 shrink-0 drop-shadow-sm" aria-label="Prestij Etüt Logosu">
+                <circle cx="50" cy="50" r="48" fill="url(#etutBg)"/>
+                <ellipse cx="50" cy="33" rx="22" ry="12" fill="none" stroke="url(#goldInk)" stroke-width="3.2"/>
+                <text x="50" y="41" text-anchor="middle" fill="url(#goldInk)" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="24">P</text>
+                <text x="50" y="64" text-anchor="middle" fill="url(#goldInk)" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">Prestij</text>
+                <text x="50" y="83" text-anchor="middle" fill="#FCEAB3" font-family="Dancing Script, cursive" font-weight="700" font-size="18">Etüt</text>
+              </svg>
+            </div>
+
+            <p class="mt-2 text-xs text-slate-500 leading-relaxed">
+              LGS odaklı disiplinli hazırlık, yeni nesil soru çözüm teknikleri ve haftalık düzenli ölçme-değerlendirme.
+            </p>
+
+            <!-- Highlights -->
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">✓ LGS Hazırlık</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">✓ Bireysel Takip</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-semibold text-slate-700">✓ Deneme Analizleri</span>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-slate-400">Ortaokul & LGS Kademesi</span>
+            <button onclick="openModal('hakkimizda', 'ortaokul')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-50 hover:bg-petrol-700 text-petrol-700 hover:text-white font-bold text-xs transition">
+              <span>İncele</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: ÖZEL ÖĞRETİM KURSU (9-12. SINIF VE MEZUNLAR) - Warm Ivory & Gold -->
+      <article class="group rounded-3xl bg-ivory border-2 border-gold-200 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+        <!-- Radiant Gold Top Accent Bar -->
+        <div class="h-1.5 w-full bg-gold-gradient shrink-0"></div>
+
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-gold-100 text-gold-600 border border-gold-200 text-[11px] font-extrabold tracking-wider">
+                  9 - 12. SINIF & MEZUNLAR
+                </span>
+                <h2 class="mt-2 font-heading text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                  ÖZEL ÖĞRETİM KURSU
+                </h2>
+              </div>
+              <!-- Prestij Kurs Circular SVG Logo -->
+              <svg viewBox="0 0 100 100" class="w-14 h-14 shrink-0 drop-shadow-sm" aria-label="Prestij Kurs Logosu">
+                <circle cx="50" cy="50" r="48" fill="url(#kursBg)"/>
+                <ellipse cx="50" cy="33" rx="22" ry="12" fill="none" stroke="#111827" stroke-width="3.2"/>
+                <text x="50" y="41" text-anchor="middle" fill="#111827" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="24">P</text>
+                <text x="50" y="64" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="19">Prestij</text>
+                <text x="50" y="83" text-anchor="middle" fill="#111827" font-family="Dancing Script, cursive" font-weight="700" font-size="18">Kurs</text>
+              </svg>
+            </div>
+
+            <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              YKS (TYT-AYT) sürecinde 4 temel hizmetle hedef üniversiteye tam kapsamlı hazırlık:
+            </p>
+
+            <!-- 4 Core High-School Services (Clickable Interactive Pills) -->
+            <div class="mt-2.5 grid grid-cols-2 gap-2">
+              <button onclick="openModal('programlar', 'ozel-ders')" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white hover:bg-gold-gradient text-slate-800 hover:text-slate-950 border border-gold-200 shadow-sm text-xs font-bold transition">
+                <span>Özel Ders</span>
+                <span class="text-gold-600">→</span>
+              </button>
+              <button onclick="openModal('programlar', 'kutuphane')" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white hover:bg-gold-gradient text-slate-800 hover:text-slate-950 border border-gold-200 shadow-sm text-xs font-bold transition">
+                <span>Kütüphane</span>
+                <span class="text-gold-600">→</span>
+              </button>
+              <button onclick="openModal('programlar', 'kocluk')" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white hover:bg-gold-gradient text-slate-800 hover:text-slate-950 border border-gold-200 shadow-sm text-xs font-bold transition">
+                <span>Öğrenci Koçluğu</span>
+                <span class="text-gold-600">→</span>
+              </button>
+              <button onclick="openModal('programlar', 'deneme')" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white hover:bg-gold-gradient text-slate-800 hover:text-slate-950 border border-gold-200 shadow-sm text-xs font-bold transition">
+                <span>Deneme Kulübü</span>
+                <span class="text-gold-600">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t border-gold-200/70 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-gold-600">Lise & YKS Kademesi</span>
+            <button onclick="openModal('programlar', 'ozel-ders')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-gradient text-slate-950 font-extrabold text-xs shadow-sm hover:brightness-105 transition">
+              <span>Programları Gör</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. COMPACT BOTTOM TICKER / QUICK STRIP (~44px)                      -->
+    <!-- =================================================================== -->
+    <footer class="shrink-0 min-h-[44px] rounded-2xl bg-white border border-slate-200/80 shadow-sm px-4 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <button onclick="openModal('duyurular')" class="flex items-center gap-2 text-left min-w-0 group">
+        <span class="px-2 py-0.5 rounded-md bg-petrol-700 text-white text-[10px] font-extrabold uppercase tracking-wider shrink-0">DUYURU</span>
+        <span class="text-xs font-semibold text-slate-700 group-hover:text-petrol-700 truncate transition">
+          Bursluluk Sınavı Başvuruları Açıldı · TYT-AYT Türkiye Geneli Deneme Takvimi Yayınlandı
+        </span>
+      </button>
+
+      <div class="flex items-center gap-3 shrink-0 text-xs font-bold">
+        <button onclick="openModal('iletisim')" class="text-petrol-700 hover:underline">İletişim & Konum</button>
+        <span class="text-slate-300">|</span>
+        <button onclick="openModal('iletisim')" class="text-gold-600 hover:underline">Kayıt Formu →</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- UNIVERSAL BRIGHT INTERACTIVE MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="modalBackdrop" class="modal-backdrop modal-hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="handleBackdropClick(event)">
+    <div id="modalPanel" class="modal-panel w-full max-w-4xl max-h-[88vh] bg-white border border-slate-200 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-50/80">
+        <div>
+          <span id="modalSubtitle" class="text-[11px] font-extrabold uppercase tracking-wider text-gold-600"></span>
+          <h2 id="modalTitle" class="font-heading text-lg sm:text-xl font-extrabold text-petrol-900"></h2>
+        </div>
+        <button onclick="closeModal()" aria-label="Kapat" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 text-slate-500 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Dynamic Body -->
+      <div id="modalContent" class="p-6 overflow-y-auto modal-scroll flex-1">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-petrol-800 text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm flex items-center gap-2.5 border border-gold-400/40">
+    <svg class="w-5 h-5 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMessage">İşlem tamamlandı.</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: MODALS, INTERACTIVE DEMOS & FORM HANDLERS                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // TOAST HELPER (No alert() used)
+    // -----------------------------------------------------------------------
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3400);
+    }
+
+    // -----------------------------------------------------------------------
+    // MOCK DATA
+    // -----------------------------------------------------------------------
+    const teachersData = [
+      { name: 'Ahmet Yılmaz', branch: 'Matematik', exp: '14 Yıl Deneyim', bio: 'AYT-TYT Matematik & Geometri Zümre Başkanı.', initials: 'AY', color: 'bg-petrol-700 text-white' },
+      { name: 'Selin Demir', branch: 'Türkçe/Edebiyat', exp: '12 Yıl Deneyim', bio: 'LGS Paragraf, AYT Edebiyat ve Hızlı Okuma Uzmanı.', initials: 'SD', color: 'bg-gold-500 text-white' },
+      { name: 'Merve Kaya', branch: 'Fen/Fizik/Kimya', exp: '10 Yıl Deneyim', bio: 'YKS Fizik birebir özel ders ve yeni nesil soru uzmanı.', initials: 'MK', color: 'bg-sky-600 text-white' },
+      { name: 'Zeynep Arslan', branch: 'Rehberlik', exp: '11 Yıl Deneyim', bio: 'Öğrenci koçluğu, ödev takibi ve sınav kaygısı yönetimi.', initials: 'ZA', color: 'bg-emerald-600 text-white' },
+      { name: 'Burak Özkan', branch: 'Fen/Fizik/Kimya', exp: '9 Yıl Deneyim', bio: '5-8. sınıf deney temelli Fen Bilimleri ve LGS hazırlık.', initials: 'BÖ', color: 'bg-petrol-600 text-white' },
+      { name: 'Emre Çelik', branch: 'Matematik', exp: '8 Yıl Deneyim', bio: 'Ortaokul LGS Matematik ve yeni nesil problem teknikleri.', initials: 'EÇ', color: 'bg-amber-600 text-white' },
+    ];
+
+    const announcementsData = [
+      { cat: 'Sınav Takvimi', date: '12 Aralık 2026', title: 'TYT-AYT Türkiye Geneli Deneme Sınavı', desc: '11, 12. sınıf ve mezun öğrencilerimiz için saat 10:00’da kurum binamızda uygulanacaktır.' },
+      { cat: 'Sınav Sonuçları', date: '05 Aralık 2026', title: 'Kasım Ayı LGS & YKS Tarama Sonuçları', desc: 'Detaylı kazanım karnelerinizi Digi-Pres Giriş üzerinden görüntüleyebilirsiniz.' },
+      { cat: 'Etkinlikler', date: '19 Aralık 2026', title: '2026-2027 Bursluluk Sınavı Başvuruları', desc: '4. sınıftan 11. sınıfa kadar %100’e varan burs imkanı için ön kayıt formunu doldurun.' },
+      { cat: 'Kurum Haberleri', date: '26 Aralık 2026', title: 'Kütüphane Akşam Çalışma Kampı', desc: 'Sınav grubu öğrencilerimiz için sessiz kütüphane hafta içi 21:30’a kadar açıktır.' },
+    ];
+
+    // Interactive Homework List (No technical ID column)
+    let homeworkList = [
+      { student: 'Deniz Yılmaz (12-A)', detail: 'AYT Matematik — Türev Alma Kuralları (60 Soru)', dueDate: '04.12.2026', status: 'Kontrol Bekliyor' },
+      { student: 'Elif Kaya (11-B)', detail: 'TYT Fizik — Optik & Aynalar Konu Tekrarı', dueDate: '03.12.2026', status: 'Tamamlandı' },
+      { student: 'Kerem Arslan (8-A)', detail: 'LGS Türkçe — Paragrafta Anlam 25 Soru', dueDate: '05.12.2026', status: 'Eksik' },
+    ];
+
+    // -----------------------------------------------------------------------
+    // MODAL CONTROLLER
+    // -----------------------------------------------------------------------
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalContent = document.getElementById('modalContent');
+
+    function openModal(type, param = null) {
+      switch (type) {
+        case 'hakkimizda': renderHakkimizda(param || 'ilkokul'); break;
+        case 'basarilarimiz': renderBasarilarimiz(); break;
+        case 'programlar': renderProgramlar(param || 'ozel-ders'); break;
+        case 'ogretmenler': renderOgretmenler('Tümü'); break;
+        case 'videolar': renderVideolar(); break;
+        case 'duyurular': renderDuyurular('Tümü'); break;
+        case 'odevTakip': renderOdevTakip(); break;
+        case 'digipres': renderDigiPres(param || 'ogrenci'); break;
+        case 'iletisim': renderIletisim(); break;
+        case 'mobileMenu': renderMobileMenu(); break;
+      }
+      backdrop.classList.remove('modal-hidden');
+      backdrop.classList.add('modal-visible');
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('modal-visible');
+      backdrop.classList.add('modal-hidden');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === backdrop) closeModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // -----------------------------------------------------------------------
+    // 1. HAKKIMIZDA & NEDEN BİZ? MODAL
+    // -----------------------------------------------------------------------
+    function renderHakkimizda(tab) {
+      modalSubtitle.textContent = 'PRESTİJ SALİHLİ · KURUMSAL';
+      modalTitle.textContent = tab === 'neden' ? 'Neden Prestij Salihli?' : 'Hakkımızda & Eğitim Kademelerimiz';
+
+      const tabs = [
+        { id: 'ilkokul', label: 'İlkokul (1-4. Sınıf)' },
+        { id: 'ortaokul', label: 'Ortaokul (5-8. Sınıf)' },
+        { id: 'lise', label: 'Lise & Mezun (9-12)' },
+        { id: 'neden', label: 'Neden Biz?' }
+      ];
+
+      let bodyHtml = '';
+      if (tab === 'neden') {
+        bodyHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-petrol-50/70 border border-petrol-100">
+              <div class="text-xs font-extrabold text-petrol-700 mb-1">01 · UZMANLIK</div>
+              <h3 class="font-heading text-base font-extrabold text-slate-900">Deneyimli Öğretmenler</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Alanında uzman, yeni nesil sınav sistemine hakim ve öğrenciyle güçlü bağ kuran seçkin eğitim kadrosu.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-gold-50 border border-gold-200">
+              <div class="text-xs font-extrabold text-gold-600 mb-1">02 · DİSİPLİN</div>
+              <h3 class="font-heading text-base font-extrabold text-slate-900">Bireysel Takip</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Özel ders sonrası verilen ödevlerin kontrol tarihine kadar rehberlik birimimiz tarafından adım adım takibi.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200">
+              <div class="text-xs font-extrabold text-sky-700 mb-1">03 · ANALİZ</div>
+              <h3 class="font-heading text-base font-extrabold text-slate-900">Ölçme-Değerlendirme</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Düzenli Türkiye geneli ve kurum içi denemelerle konu eksiklerini anında tespit eden detaylı karne analizleri.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="text-xs font-extrabold text-emerald-700 mb-1">04 · MOTİVASYON</div>
+              <h3 class="font-heading text-base font-extrabold text-slate-900">Rehberlik & Koçluk</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5">Kişiye özel haftalık çalışma planları, sınav kaygısı yönetimi ve velilerle şeffaf iletişim.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        const info = {
+          ilkokul: {
+            badge: 'PRESTİJ ETÜT · 1-4. SINIF',
+            title: 'Sosyal Etkinlik ve Gelişim Merkezi',
+            desc: 'Çocuklarımızın okul sonrası zamanlarını verimli ve güvenli geçirmeleri için günlük ödev desteği, okuma-anlama, akıl oyunları ve beceri atölyeleri sunuyoruz.',
+            items: ['Günlük birebir ödev tamamlama', 'Okuma hızı ve anlama atölyesi', 'Akıl & zeka oyunları', 'Veli bilgilendirme takibi']
+          },
+          ortaokul: {
+            badge: 'PRESTİJ ETÜT · 5-8. SINIF',
+            title: 'Öğrenci Etkinlik Merkezi',
+            desc: 'Ortaokul ve LGS sürecinde disiplinli çalışma alışkanlığı, yeni nesil soru çözüm saatleri, haftalık deneme analizleri ve yakın rehberlik desteği.',
+            items: ['LGS yeni nesil soru kampları', 'Haftalık tarama denemeleri', 'Okul yazılılarına tam hazırlık', 'Bireysel eksik tamamlama']
+          },
+          lise: {
+            badge: 'PRESTİJ KURS · 9-12. SINIF & MEZUNLAR',
+            title: 'Özel Öğretim Kursu',
+            desc: 'YKS (TYT-AYT) maratonunda Özel Ders, Kütüphane, Öğrenci Koçluğu ve Deneme Kulübü hizmetlerimizle hedef üniversiteye tam kapsamlı hazırlık.',
+            items: ['Birebir özel ders & ödev takibi', 'Sessiz, öğretmen destekli kütüphane', 'Kişiye özel öğrenci koçluğu', 'Türkiye geneli Deneme Kulübü']
+          }
+        }[tab];
+
+        bodyHtml = `
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+            <span class="text-xs font-extrabold text-petrol-700">${info.badge}</span>
+            <h3 class="font-heading text-xl font-extrabold text-slate-900 mt-1">${info.title}</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${info.desc}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+              ${info.items.map(i => `
+                <div class="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
+                  <span class="text-gold-600 font-extrabold">✓</span> ${i}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      modalContent.innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${tabs.map(t => `
+            <button onclick="renderHakkimizda('${t.id}')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${tab === t.id ? 'bg-petrol-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              ${t.label}
+            </button>
+          `).join('')}
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. BAŞARILARIMIZ MODAL
+    // -----------------------------------------------------------------------
+    function renderBasarilarimiz() {
+      modalSubtitle.textContent = 'GURUR TABLOMUZ';
+      modalTitle.textContent = 'Başarılarımız & Öğrenci Hikayeleri';
+      modalContent.innerHTML = `
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <div class="p-4 rounded-2xl bg-petrol-700 text-white text-center">
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-gold-200">%98</div>
+            <div class="text-[11px] text-petrol-100 mt-0.5">Hedef Başarı Oranı</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-gold-gradient text-slate-950 text-center">
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold">45+</div>
+            <div class="text-[11px] font-bold mt-0.5">Tıp & Mühendislik</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-petrol-50 border border-petrol-100 text-petrol-800 text-center">
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold">%100</div>
+            <div class="text-[11px] font-semibold mt-0.5">Birebir Ödev Takibi</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-heading font-extrabold text-slate-900">Elif Nur K.</h4>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 text-[11px] font-extrabold">YKS Sayısal · İlk 2.100</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"Özel dersler sonrası verilen ödevlerin rehberlik tarafından takip edilmesi ve kütüphane disiplini sayesinde hayalimdeki Tıp Fakültesini kazandım."</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-heading font-extrabold text-slate-900">Kerem T.</h4>
+              <span class="px-2.5 py-0.5 rounded-full bg-petrol-100 text-petrol-800 text-[11px] font-extrabold">LGS · %0.7 Dilim</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"Haftalık deneme analizleri ve birebir soru çözüm saatleriyle matematik netlerimi 19 doğruya çıkardım."</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. EĞİTİM PROGRAMLARIMIZ MODAL (Lise 4 Hizmet Sekmeli)
+    // -----------------------------------------------------------------------
+    function renderProgramlar(tab) {
+      modalSubtitle.textContent = 'LİSE & MEZUN (9-12. SINIF) HİZMETLERİ';
+      modalTitle.textContent = 'Eğitim Programlarımız';
+      const tabs = [
+        { id: 'ozel-ders', label: 'Özel Ders' },
+        { id: 'kutuphane', label: 'Kütüphane' },
+        { id: 'kocluk', label: 'Öğrenci Koçluğu' },
+        { id: 'deneme', label: 'Deneme Kulübü' }
+      ];
+      const details = {
+        'ozel-ders': {
+          title: 'Birebir Özel Ders & Ödev Takip Sistemi',
+          desc: 'Öğrencinin seviyesine ve hedeflerine göre birebir planlanan özel derslerde eksikler nokta atışı tamamlanır.',
+          points: [
+            'Her özel ders sonunda öğretmen ödev içeriğini ve kontrol tarihini sisteme işler.',
+            'Rehberlik birimimiz ödevin yapılıp yapılmadığını kontrol eder ve veliye raporlar.',
+            'Eksik konular tespit edilerek anında telafi programına alınır.'
+          ]
+        },
+        'kutuphane': {
+          title: 'Sessiz & Öğretmen Destekli Kütüphane',
+          desc: 'Dikkat dağıtıcılardan uzak, tamamen ders çalışmaya odaklı modern ve ergonomik kütüphane alanı.',
+          points: [
+            'Kişiye özel çalışma masaları ve yüksek odaklanma disiplini.',
+            'Takılınan sorular için nöbetçi branş öğretmeni desteği.',
+            'Hafta içi ve hafta sonu esnek çalışma saatleri.'
+          ]
+        },
+        'kocluk': {
+          title: 'Profesyonel Öğrenci Koçluğu',
+          desc: 'Doğru strateji, zaman yönetimi ve düzenli takip ile öğrencinin potansiyelini zirveye taşıyoruz.',
+          points: [
+            'Haftalık kişiselleştirilmiş ders ve soru çözüm programı.',
+            'Deneme net analizi ve konu bazlı performans haritası.',
+            'Sınav kaygısı yönetimi ve birebir motivasyon görüşmeleri.'
+          ]
+        },
+        'deneme': {
+          title: 'YKS & LGS Deneme Kulübü',
+          desc: 'Gerçek sınav provası atmosferinde düzenli denemelerle hız ve strateji kazanımı.',
+          points: [
+            'Türkiye geneli seçkin yayınların TYT, AYT ve LGS denemeleri.',
+            'Detaylı kazanım analizi ve sıralama karneleri.',
+            'Yapılamayan sorular için özel soru çözüm seansları.'
+          ]
+        }
+      };
+      const cur = details[tab] || details['ozel-ders'];
+
+      modalContent.innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${tabs.map(t => `
+            <button onclick="renderProgramlar('${t.id}')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${tab === t.id ? 'bg-gold-gradient text-slate-950 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              ${t.label}
+            </button>
+          `).join('')}
+        </div>
+        <div class="p-6 rounded-2xl bg-ivory border border-gold-200">
+          <h3 class="font-heading text-xl font-extrabold text-petrol-900">${cur.title}</h3>
+          <p class="text-sm text-slate-600 mt-2">${cur.desc}</p>
+          <ul class="mt-4 space-y-2.5">
+            ${cur.points.map(p => `
+              <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                <span class="w-5 h-5 rounded-full bg-gold-200 text-petrol-900 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">✓</span>
+                <span>${p}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="mt-6 pt-4 border-t border-gold-200/70 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="openModal('odevTakip')" class="text-xs font-bold text-petrol-700 hover:underline">Ödev Takip Demosunu İncele →</button>
+            <button onclick="openModal('iletisim')" class="px-5 py-2.5 rounded-xl bg-petrol-700 hover:bg-petrol-800 text-white font-bold text-xs transition">Bu Program İçin Bilgi Al</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. ÖĞRETMEN KADROMUZ MODAL (Branş Filtreli)
+    // -----------------------------------------------------------------------
+    function renderOgretmenler(branch) {
+      modalSubtitle.textContent = 'UZMAN EĞİTİM KADROMUZ';
+      modalTitle.textContent = 'Branşlara Göre Öğretmenlerimiz';
+      const branches = ['Tümü', 'Matematik', 'Türkçe/Edebiyat', 'Fen/Fizik/Kimya', 'Rehberlik'];
+      const list = branch === 'Tümü' ? teachersData : teachersData.filter(t => t.branch === branch);
+
+      modalContent.innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${branches.map(b => `
+            <button onclick="renderOgretmenler('${b}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${branch === b ? 'bg-petrol-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              ${b}
+            </button>
+          `).join('')}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${list.map(t => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-2xl ${t.color} font-heading font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                ${t.initials}
+              </div>
+              <div class="min-w-0">
+                <span class="inline-block px-2 py-0.5 rounded bg-gold-100 text-gold-600 text-[10px] font-extrabold">${t.branch}</span>
+                <h4 class="font-heading text-sm font-extrabold text-slate-900 mt-1">${t.name}</h4>
+                <div class="text-[11px] font-semibold text-slate-400">${t.exp}</div>
+                <p class="text-xs text-slate-600 mt-1.5 leading-snug">${t.bio}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. DERS VİDEOLARI MODAL
+    // -----------------------------------------------------------------------
+    function renderVideolar() {
+      modalSubtitle.textContent = 'DİJİTAL EĞİTİM ARŞİVİ';
+      modalTitle.textContent = 'Ders Videoları';
+      const videos = [
+        { title: 'AYT Matematik — Türev Soru Çözümü', tag: 'Lise / YKS', time: '24:15' },
+        { title: 'LGS Türkçe — Yeni Nesil Paragraf Taktikleri', tag: 'Ortaokul / LGS', time: '18:40' },
+        { title: 'TYT Fizik — Optik ve Aynalar Özet', tag: 'Lise / YKS', time: '21:10' },
+        { title: 'İlkokul — Hızlı Okuma ve Anlama', tag: 'İlkokul 1-4', time: '14:30' },
+      ];
+      modalContent.innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-500 mb-4">Öğretmenlerimiz tarafından hazırlanan konu anlatım ve soru çözüm videoları yakında bu arşivde yayınlanacaktır.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${videos.map(v => `
+            <div onclick="showToast('Video oynatıcı yakında aktif edilecektir.')" class="cursor-pointer group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-petrol-600 transition">
+              <div class="h-28 bg-gradient-to-br from-petrol-700 to-petrol-900 relative flex items-center justify-center">
+                <div class="w-11 h-11 rounded-full bg-gold-gradient text-slate-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-white/15 text-gold-200 text-[10px] font-bold">${v.tag}</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/50 text-white text-[10px] font-bold">${v.time}</span>
+              </div>
+              <div class="p-3.5">
+                <h4 class="font-heading text-sm font-extrabold text-slate-900">${v.title}</h4>
+                <div class="text-[11px] text-slate-400 mt-0.5">Önizleme · Yakında</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. DUYURULAR MODAL
+    // -----------------------------------------------------------------------
+    function renderDuyurular(cat) {
+      modalSubtitle.textContent = 'GÜNCEL BİLGİLENDİRME';
+      modalTitle.textContent = 'Duyurular & Sınav Takvimi';
+      const cats = ['Tümü', 'Sınav Takvimi', 'Sınav Sonuçları', 'Etkinlikler', 'Kurum Haberleri'];
+      const list = cat === 'Tümü' ? announcementsData : announcementsData.filter(a => a.cat === cat);
+
+      modalContent.innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-4">
+          ${cats.map(c => `
+            <button onclick="renderDuyurular('${c}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${cat === c ? 'bg-petrol-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              ${c}
+            </button>
+          `).join('')}
+        </div>
+        <div class="space-y-3">
+          ${list.map(a => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded bg-gold-100 text-gold-600 text-[10px] font-extrabold uppercase">${a.cat}</span>
+                <span class="text-xs text-slate-400">${a.date}</span>
+              </div>
+              <h4 class="font-heading text-sm sm:text-base font-extrabold text-slate-900">${a.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">${a.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. ÖDEV TAKİP SİSTEMİ (DEMO) — NO ID COLUMN, 17px INPUTS
+    // -----------------------------------------------------------------------
+    function renderOdevTakip() {
+      modalSubtitle.textContent = 'DİJİTAL ÖDEV & REHBERLİK TAKİBİ (DEMO)';
+      modalTitle.textContent = 'Ödev Takip Sistemi';
+
+      const statusBadge = {
+        'Tamamlandı': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Kontrol Bekliyor': 'bg-gold-100 text-gold-600 border-gold-200',
+        'Eksik': 'bg-rose-50 text-rose-700 border-rose-200',
+      };
+
+      modalContent.innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-600 mb-4">
+          Özel ders sonrası öğretmen ödevi ve kontrol tarihini buradan ekler; rehberlik birimimiz durumu tek tıkla günceller. (Durum rozetine tıklayarak durumu değiştirebilirsiniz.)
+        </p>
+
+        <form onsubmit="handleAddHomework(event)" class="p-4 rounded-2xl bg-petrol-50/70 border border-petrol-100 mb-5">
+          <div class="text-xs font-extrabold text-petrol-800 uppercase tracking-wider mb-3">Yeni Ödev Ata</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+            <input id="hwStudent" type="text" required placeholder="Öğrenci Adı (Örn: Can Demir)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-[17px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-petrol-600" />
+            <input id="hwSubject" type="text" required placeholder="Ders & Konu (Örn: AYT Kimya)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-[17px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-petrol-600" />
+            <input id="hwDate" type="text" required placeholder="Kontrol Tarihi (08.12.2026)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-[17px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-petrol-600" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-petrol-700 hover:bg-petrol-800 text-white font-bold text-sm transition">
+            + Ödev Gönder
+          </button>
+        </form>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold text-slate-500 uppercase">
+                <th class="py-3 px-4">Öğrenci</th>
+                <th class="py-3 px-4">Ders & Ödev İçeriği</th>
+                <th class="py-3 px-4">Kontrol Tarihi</th>
+                <th class="py-3 px-4">Durum</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+              ${homeworkList.map((hw, idx) => `
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${hw.student}</td>
+                  <td class="py-3 px-4 text-slate-600">${hw.detail}</td>
+                  <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${hw.dueDate}</td>
+                  <td class="py-3 px-4 whitespace-nowrap">
+                    <button onclick="toggleHomeworkStatus(${idx})" class="px-3 py-1 rounded-lg border text-xs font-extrabold transition ${statusBadge[hw.status]}">
+                      ${hw.status} ↻
+                    </button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function handleAddHomework(e) {
+      e.preventDefault();
+      homeworkList.unshift({
+        student: document.getElementById('hwStudent').value.trim(),
+        detail: document.getElementById('hwSubject').value.trim(),
+        dueDate: document.getElementById('hwDate').value.trim(),
+        status: 'Kontrol Bekliyor'
+      });
+      renderOdevTakip();
+      showToast('Ödev öğrenciye atandı ve rehberlik listesine eklendi!');
+    }
+
+    function toggleHomeworkStatus(idx) {
+      const cycle = ['Kontrol Bekliyor', 'Tamamlandı', 'Eksik'];
+      const next = cycle[(cycle.indexOf(homeworkList[idx].status) + 1) % cycle.length];
+      homeworkList[idx].status = next;
+      renderOdevTakip();
+      showToast(`Ödev durumu "${next}" olarak güncellendi.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. DIGI-PRES GİRİŞ MODAL (Role Selector - 17px Inputs)
+    // -----------------------------------------------------------------------
+    function renderDigiPres(role) {
+      modalSubtitle.textContent = 'DIGI-PRES PORTAL & YETKİ SİSTEMİ';
+      modalTitle.textContent = 'Digi-Pres Giriş Kapısı';
+      const roles = [
+        { id: 'yonetici', label: 'Yönetici' },
+        { id: 'ogretmen', label: 'Öğretmen' },
+        { id: 'ogrenci', label: 'Öğrenci' },
+        { id: 'veli', label: 'Veli' }
+      ];
+      const notes = {
+        yonetici: 'Yalnızca kurum yöneticilerine özeldir. Genel ziyaretçiler ile kayıtlı üyelerin yetki sınırlarını yönetir.',
+        ogretmen: 'Öğretmenler özel ders sonrası ödev atayabilir ve ödev kontrol durumunu işleyebilir.',
+        ogrenci: 'Kayıtlı öğrenciler ödevlerini, kontrol tarihlerini, deneme karnelerini ve ders videolarını görebilir.',
+        veli: 'Veliler öğrencilerinin devamsızlık, ödev tamamlanma oranı ve rehberlik notlarını takip edebilir.'
+      };
+
+      modalContent.innerHTML = `
+        <div class="max-w-md mx-auto">
+          <div class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-100 mb-4">
+            ${roles.map(r => `
+              <button onclick="renderDigiPres('${r.id}')" class="py-2 rounded-xl text-xs font-extrabold transition ${role === r.id ? 'bg-petrol-700 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                ${r.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-gold-50 border border-gold-200 text-xs sm:text-sm text-slate-700 mb-5">
+            <strong class="text-petrol-800">${roles.find(r => r.id === role).label} Yetkisi:</strong> ${notes[role]}
+          </div>
+
+          <form onsubmit="handleDigiPresLogin(event, '${role}')" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">Kullanıcı Adı / T.C. Kimlik No</label>
+              <input type="text" required placeholder="Kullanıcı adınız" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[17px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-petrol-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">Şifre</label>
+              <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[17px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-petrol-600" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-petrol-700 hover:bg-petrol-800 text-white font-extrabold text-sm shadow-sm transition">
+              ${roles.find(r => r.id === role).label} Olarak Giriş Yap
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleDigiPresLogin(e, role) {
+      e.preventDefault();
+      closeModal();
+      showToast(`Digi-Pres (${role.toUpperCase()}) giriş doğrulaması başarıyla test edildi.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. KAYIT BAŞVURUSU & İLETİŞİM MODAL (17px Inputs)
+    // -----------------------------------------------------------------------
+    function renderIletisim() {
+      modalSubtitle.textContent = 'ÖN KAYIT & İLETİŞİM';
+      modalTitle.textContent = 'Kayıt Başvurusu ve Mesaj Formu';
+      modalContent.innerHTML = `
+        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">Kurum / Sınıf Seçimi</label>
+              <select required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[17px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-petrol-600">
+                <option value="ilkokul">Sosyal Etkinlik ve Gelişim Merkezi (1-4. Sınıf)</option>
+                <option value="ortaokul">Öğrenci Etkinlik Merkezi (5-8. Sınıf)</option>
+                <option value="lise" selected>Özel Öğretim Kursu (9-12. Sınıf & Mezun)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">Ad Soyad</label>
+              <input type="text" required placeholder="Örn: Deniz Yılmaz" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[17px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-petrol-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">Telefon Numarası</label>
+              <input type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[17px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-petrol-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">E-Posta Adresi</label>
+              <input type="email" required placeholder="ornek@mail.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[17px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-petrol-600" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Mesajınız</label>
+            <textarea rows="3" required placeholder="Ön kayıt, özel ders veya bursluluk sınavı hakkında bilgi almak istiyorum..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-[17px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-petrol-600"></textarea>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <div class="text-xs text-slate-500">
+              Salihli Merkez, Manisa · <strong>info@prestijsalihli.com.tr</strong>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-gold-gradient text-slate-950 font-heading font-extrabold text-sm shadow-gold-btn hover:brightness-105 transition">
+              Başvuruyu Gönder
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      closeModal();
+      showToast('Başvurunuz başarıyla alındı! En kısa sürede dönüş yapılacaktır.');
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. MOBILE MENU MODAL
+    // -----------------------------------------------------------------------
+    function renderMobileMenu() {
+      modalSubtitle.textContent = 'HIZLI MENÜ';
+      modalTitle.textContent = 'Bölümler';
+      const items = [
+        { label: 'Hakkımızda', fn: "openModal('hakkimizda', 'ilkokul')" },
+        { label: 'Neden Biz?', fn: "openModal('hakkimizda', 'neden')" },
+        { label: 'Başarılarımız', fn: "openModal('basarilarimiz')" },
+        { label: 'Eğitim Programları', fn: "openModal('programlar', 'ozel-ders')" },
+        { label: 'Öğretmen Kadromuz', fn: "openModal('ogretmenler')" },
+        { label: 'Ders Videoları', fn: "openModal('videolar')" },
+        { label: 'Duyurular', fn: "openModal('duyurular')" },
+        { label: 'Ödev Takip Sistemi', fn: "openModal('odevTakip')" },
+        { label: 'İletişim & Kayıt', fn: "openModal('iletisim')" },
+      ];
+      modalContent.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${items.map(i => `
+            <button onclick="${i.fn}" class="p-3.5 rounded-xl bg-slate-50 hover:bg-petrol-50 border border-slate-200 text-left font-bold text-sm text-slate-800 flex items-center justify-between transition">
+              <span>${i.label}</span>
+              <span class="text-petrol-700">→</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. REAL-TIME WHITEBOARD PENCIL-DRAWING ANIMATION ENGINE
+    // -----------------------------------------------------------------------
+    const wbScenes = [
+      { id: 'scene-0', badge: '1/4', title: 'Birebir Özel Ders' },
+      { id: 'scene-1', badge: '2/4', title: 'Anlık Ödev Takibi (Digi-Pres)' },
+      { id: 'scene-2', badge: '3/4', title: 'Modern & Sessiz Kütüphane' },
+      { id: 'scene-3', badge: '4/4', title: 'Öğrenci Koçluğu & Deneme Kulübü' }
+    ];
+
+    let currentSceneIdx = 0;
+    let animationRunId = 0;
+    const pencilCursor = document.getElementById('pencilCursor');
+    const eraserOverlay = document.getElementById('eraserOverlay');
+    const wbStepBadge = document.getElementById('wbStepBadge');
+    const wbSceneTitle = document.getElementById('wbSceneTitle');
+    const wbStatusText = document.getElementById('wbStatusText');
+
+    // Helper: Wait with cancellation support
+    function waitMs(ms, runId) {
+      return new Promise((resolve) => {
+        setTimeout(() => resolve(runId === animationRunId), ms);
+      });
+    }
+
+    // Helper: Animate a single SVG stroke while moving the pencil along it
+    function drawStrokeElement(el, runId, speedPxPerSec = 420) {
+      return new Promise((resolve) => {
+        if (runId !== animationRunId) return resolve(false);
+        const totalLen = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 0;
+        if (!totalLen || totalLen < 1) {
+          el.style.strokeDashoffset = '0';
+          return resolve(true);
+        }
+
+        const duration = Math.max(95, Math.min(480, (totalLen / speedPxPerSec) * 1000));
+        const startTime = performance.now();
+
+        function step(now) {
+          if (runId !== animationRunId) return resolve(false);
+          const progress = Math.min(1, (now - startTime) / duration);
+          const currentLen = totalLen * progress;
+
+          el.style.strokeDashoffset = (totalLen - currentLen).toFixed(2);
+
+          // Move pencil tip to exact SVG point
+          const pt = el.getPointAtLength(currentLen);
+          pencilCursor.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+          pencilCursor.style.opacity = '1';
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            resolve(true);
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // Update bottom tabs & header UI
+    function updateWhiteboardUI(idx) {
+      const meta = wbScenes[idx];
+      wbStepBadge.textContent = meta.badge;
+      wbSceneTitle.textContent = meta.title;
+      wbStatusText.textContent = 'Kalemle çiziliyor...';
+
+      wbScenes.forEach((_, i) => {
+        const tab = document.getElementById(`wb-tab-${i}`);
+        const prog = document.getElementById(`wb-prog-${i}`);
+        if (i === idx) {
+          tab.classList.add('ring-2', 'ring-petrol-600/40', 'border-petrol-600', 'bg-petrol-50/40');
+          prog.style.transition = 'none';
+          prog.style.width = '10%';
+        } else {
+          tab.classList.remove('ring-2', 'ring-petrol-600/40', 'border-petrol-600', 'bg-petrol-50/40');
+          prog.style.transition = 'none';
+          prog.style.width = '0%';
+        }
+      });
+    }
+
+    // Play a complete scene: Draw -> Show Accents -> Hold -> Erase -> Next
+    async function playWhiteboardScene(idx) {
+      animationRunId++;
+      const runId = animationRunId;
+      currentSceneIdx = idx;
+
+      // Reset all scenes
+      wbScenes.forEach((s) => {
+        const g = document.getElementById(s.id);
+        g.style.display = 'none';
+        g.style.opacity = '1';
+        g.querySelectorAll('.scene-fill').forEach(f => f.classList.remove('fill-active'));
+        g.querySelectorAll('.scene-accent').forEach(a => a.classList.remove('accent-active'));
+      });
+      eraserOverlay.classList.remove('eraser-sweeping');
+      updateWhiteboardUI(idx);
+
+      const activeGroup = document.getElementById(wbScenes[idx].id);
+      const drawEls = Array.from(activeGroup.querySelectorAll('.draw-el'));
+
+      // Prepare all paths as hidden via stroke-dasharray
+      drawEls.forEach((el) => {
+        const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 0;
+        el.style.strokeDasharray = len;
+        el.style.strokeDashoffset = len;
+      });
+      activeGroup.style.display = 'block';
+
+      // Draw every stroke sequentially with the pencil
+      const progBar = document.getElementById(`wb-prog-${idx}`);
+      for (let i = 0; i < drawEls.length; i++) {
+        const ok = await drawStrokeElement(drawEls[i], runId);
+        if (!ok) return;
+        const pct = 10 + Math.round(((i + 1) / drawEls.length) * 55);
+        progBar.style.transition = 'width 0.15s linear';
+        progBar.style.width = `${pct}%`;
+      }
+
+      if (runId !== animationRunId) return;
+
+      // Hide pencil, bloom warm pastel fills & activate living accents
+      pencilCursor.style.opacity = '0';
+      wbStatusText.textContent = 'Tamamlandı';
+      activeGroup.querySelectorAll('.scene-fill').forEach(f => f.classList.add('fill-active'));
+      activeGroup.querySelectorAll('.scene-accent').forEach(a => a.classList.add('accent-active'));
+
+      // Smoothly fill remaining progress bar during hold (~2.8s)
+      progBar.style.transition = 'width 2.8s linear';
+      progBar.style.width = '100%';
+      const held = await waitMs(2800, runId);
+      if (!held) return;
+
+      // Smooth Eraser Sweep & Fade Out
+      wbStatusText.textContent = 'Siliniyor...';
+      eraserOverlay.classList.add('eraser-sweeping');
+      activeGroup.style.transition = 'opacity 0.35s ease';
+      activeGroup.style.opacity = '0';
+
+      const wiped = await waitMs(520, runId);
+      if (!wiped) return;
+
+      activeGroup.style.transition = 'none';
+      const nextIdx = (idx + 1) % wbScenes.length;
+      playWhiteboardScene(nextIdx);
+    }
+
+    function jumpToScene(idx) {
+      playWhiteboardScene(idx);
+    }
+
+    // Start Whiteboard Animation on Page Load
+    window.addEventListener('DOMContentLoaded', () => {
+      playWhiteboardScene(0);
+    });
+  </script>
+</body>
+</html>
